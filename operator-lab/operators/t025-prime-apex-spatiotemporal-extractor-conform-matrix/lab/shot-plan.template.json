@@ -1,0 +1,41 @@
+{
+  "operator_id": "T025",
+  "operator_label": "PRIME — APEX SPATIOTEMPORAL EXTRACTOR & CONFORM MATRIX",
+  "family": "Cineosis / Apex",
+  "primary_type": "Extractor",
+  "usage": "Use one shot file per source prompt or shot variant. Render into the paired renders directory, then score outputs in the comparison notes.",
+  "comparison_axes": [
+    "identity retention",
+    "camera continuity",
+    "lighting continuity",
+    "motion fidelity",
+    "structure drift",
+    "operator-specific constraints"
+  ],
+  "shots": [
+    {
+      "shot_id": "shot-001",
+      "input_prompt_path": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/inputs/shot-001.md",
+      "render_output_dir": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/renders/shot-001",
+      "comparison_notes_path": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/comparisons/shot-001.md",
+      "operator_notes_path": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/notes/shot-001.md",
+      "status": "ready"
+    },
+    {
+      "shot_id": "shot-002",
+      "input_prompt_path": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/inputs/shot-002.md",
+      "render_output_dir": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/renders/shot-002",
+      "comparison_notes_path": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/comparisons/shot-002.md",
+      "operator_notes_path": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/notes/shot-002.md",
+      "status": "ready"
+    },
+    {
+      "shot_id": "shot-003",
+      "input_prompt_path": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/inputs/shot-003.md",
+      "render_output_dir": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/renders/shot-003",
+      "comparison_notes_path": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/comparisons/shot-003.md",
+      "operator_notes_path": "operator-lab/operators/t025-prime-apex-spatiotemporal-extractor-conform-matrix/lab/notes/shot-003.md",
+      "status": "ready"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinematic World Remote</title>
+  <style>
+    :root {
+      --bg: #1a1411;
+      --bg-2: #231a15;
+      --panel: rgba(20, 20, 20, 0.94);
+      --panel-2: rgba(29, 27, 24, 0.96);
+      --line: #5b4b3f;
+      --line-soft: #3a312a;
+      --text: #f3ecdf;
+      --muted: #b8aa98;
+      --accent: #da7342;
+      --accent-2: #f0b178;
+      --radius: 24px;
+      --shadow: 0 32px 72px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top, rgba(240, 177, 120, 0.12), transparent 24%),
+        linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: "Avenir Next Condensed", "Arial Narrow", "Trebuchet MS", sans-serif;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+
+    .shell {
+      width: min(720px, 100%);
+    }
+
+    .panel {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+        linear-gradient(180deg, var(--panel), var(--panel-2));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .head {
+      padding: 28px 24px 18px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--accent-2);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      line-height: 0.92;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .sub {
+      margin: 12px auto 0;
+      max-width: 34ch;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+
+    .routes {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .route {
+      display: grid;
+      gap: 6px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)),
+        #1a1a1a;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .route.primary {
+      border-color: #a44f2d;
+      background:
+        linear-gradient(180deg, rgba(218, 115, 66, 0.18), rgba(218, 115, 66, 0.06)),
+        #1d1815;
+    }
+
+    .route-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .route-title strong {
+      font-size: 1.22rem;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .route-path {
+      color: var(--accent-2);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .route p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    .foot {
+      padding: 0 18px 18px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .foot a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(240, 177, 120, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <header class="head">
+        <div class="kicker">Cinematic World Remote</div>
+        <h1>Cinematic World Remote</h1>
+        <p class="sub">Choose the remote, the operator lab, or the source corpus.</p>
+      </header>
+
+      <section class="routes" aria-label="Primary routes">
+        <a class="route primary" href="golden-remote.html">
+          <div class="route-title">
+            <strong>Open Remote</strong>
+            <span class="route-path">/golden-remote.html</span>
+          </div>
+          <p>Browse operators and open their lab folders.</p>
+        </a>
+
+        <a class="route" href="operator-lab/README.md">
+          <div class="route-title">
+            <strong>Open Lab</strong>
+            <span class="route-path">/operator-lab</span>
+          </div>
+          <p>Run shot tests, store renders, and compare outputs.</p>
+        </a>
+
+        <a class="route" href="Google Keep Document.md">
+          <div class="route-title">
+            <strong>Open Source</strong>
+            <span class="route-path">/Google Keep Document.md</span>
+          </div>
+          <p>Read the source prompt archive directly.</p>
+        </a>
+      </section>
+
+      <div class="foot">
+        <a href="README.md">README</a> ·
+        <a href="operator-lab/operators.index.json">Operator Index</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
