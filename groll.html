@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Prompt Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        appBg: '#080706',
+                        panelBg: '#13110e',
+                        panelBorder: '#2a241c',
+                        primary: '#f7b654', /* Gold */
+                        primaryHover: '#ffcf85',
+                        textMain: '#d1bfae',
+                        textMuted: '#7a6a58',
+                        textDark: '#1a1612',
+                        filmBody: '#1e130b'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: theme('colors.appBg');
+            overscroll-behavior-y: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hide Scrollbar but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Terminal/Operator Content Transition */
+        .content-transition {
+            transition: opacity 0.25s ease-out, transform 0.2s ease-out;
+        }
+        .content-hidden {
+            opacity: 0;
+            transform: translateY(4px);
+            filter: blur(2px);
+        }
+
+        /* * REAL PHYSICAL FILM TRACK 
+         * Uses SVG background to draw the film body while leaving the perforations 100% transparent
+         * so the backlight behind the scrolling container shines through the moving holes.
+         */
+        #film-track {
+            background-image: 
+                /* Top Perforations (Transparent holes cut out of dark brown fill) */
+                url("data:image/svg+xml,%3Csvg width='24' height='14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 h24 v14 h-24 Z M6,3 a2,2 0 0,0 -2,2 v2 a2,2 0 0,0 2,2 h8 a2,2 0 0,0 2,-2 v-2 a2,2 0 0,0 -2,-2 Z' fill='%231e130b' fill-rule='evenodd'/%3E%3C/svg%3E"),
+                /* Bottom Perforations */
+                url("data:image/svg+xml,%3Csvg width='24' height='14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 h24 v14 h-24 Z M6,3 a2,2 0 0,0 -2,2 v2 a2,2 0 0,0 2,2 h8 a2,2 0 0,0 2,-2 v-2 a2,2 0 0,0 -2,-2 Z' fill='%231e130b' fill-rule='evenodd'/%3E%3C/svg%3E"),
+                /* Middle Solid Film Body */
+                linear-gradient(#1e130b, #1e130b);
+            
+            background-position: 
+                top left, 
+                bottom left, 
+                0 14px;
+                
+            background-repeat: 
+                repeat-x, 
+                repeat-x, 
+                repeat-x;
+                
+            background-size: 
+                24px 14px, 
+                24px 14px, 
+                100% calc(100% - 28px);
+
+            /* Film edge highlights and shadows */
+            box-shadow: 
+                inset 0 1px 0 rgba(255,255,255,0.05),
+                inset 0 -1px 0 rgba(255,255,255,0.05),
+                0 10px 30px rgba(0,0,0,0.9);
+                
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+        }
+
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+        }
+
+        .carousel-item {
+            scroll-snap-align: center;
+        }
+
+        /* Toast Animation */
+        .toast {
+            opacity: 0;
+            transform: translateY(12px) translateX(-50%);
+            transition: all 0.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0) translateX(-50%);
+        }
+        
+        /* Operator Custom Scrollbar for Text Area */
+        .operator-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .operator-scroll::-webkit-scrollbar-track {
+            background: #0f0d0b;
+            border-left: 1px solid #2a241c;
+        }
+        .operator-scroll::-webkit-scrollbar-thumb {
+            background: #3a3228;
+            border-radius: 4px;
+        }
+        .operator-scroll::-webkit-scrollbar-thumb:hover {
+            background: #5a4d3e;
+        }
+    </style>
+</head>
+<body class="fixed inset-0 w-full flex flex-col antialiased overflow-hidden selection:bg-primary selection:text-textDark">
+
+    <main class="flex-1 flex flex-col p-3 md:p-5 overflow-hidden">
+        
+        <article class="bg-panelBg border-2 border-panelBorder rounded-xl flex-1 flex flex-col shadow-2xl overflow-hidden relative">
+            
+            <header class="flex justify-between items-center p-3 border-b-2 border-panelBorder bg-[#1a1713] shrink-0">
+                <div>
+                    <div id="activeId" class="font-mono text-xl font-black tracking-widest text-primary uppercase leading-none">T---</div>
+                    <div id="activeLabel" class="text-[10px] text-textMuted mt-1 tracking-wider uppercase font-bold">Loading Instructions...</div>
+                </div>
+                <button id="copy-btn" class="border-2 border-panelBorder bg-[#0a0806] text-textMain rounded-lg px-4 py-2 min-h-[38px] text-[10px] font-black tracking-[0.1em] uppercase hover:border-primary hover:text-primary active:translate-y-[1px] transition-all flex items-center justify-center">
+                    Copy
+                </button>
+            </header>
+
+            <div class="flex flex-wrap gap-2 p-3 border-b-2 border-panelBorder bg-[#14120e] shrink-0" id="meta-pills">
+                </div>
+
+            <div id="content-wrapper" class="flex-1 p-4 md:p-5 overflow-y-auto operator-scroll content-transition bg-[#0a0806]">
+                <p id="prompt-text" class="font-mono text-[13px] leading-relaxed text-[#c4b5a3] whitespace-pre-wrap break-words tracking-wide"></p>
+            </div>
+            
+        </article>
+    </main>
+
+    <section class="h-[150px] flex-shrink-0 relative border-t-2 border-[#1f1a14] bg-[#050403] overflow-hidden flex flex-col justify-center">
+        
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+             <div class="w-[80vw] h-[80px] bg-primary blur-[50px] opacity-40"></div>
+             <div class="absolute w-[40vw] h-[40px] bg-[#fff0d4] blur-[30px] opacity-50"></div>
+        </div>
+
+        <div id="carousel" class="carousel-container w-full h-full overflow-x-auto hide-scrollbar z-10 flex items-center">
+            
+            <div id="film-track" class="flex items-center h-[100px] relative">
+                </div>
+
+        </div>
+
+        <div class="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-[#050403] to-transparent pointer-events-none z-20"></div>
+        <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[#050403] to-transparent pointer-events-none z-20"></div>
+    </section>
+
+    <div id="toast" class="toast fixed bottom-[170px] left-1/2 bg-primary text-textDark px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase z-50 pointer-events-none shadow-lg">
+        Copied
+    </div>
+
+    <script>
+        // Operator Data
+        const promptsData = [
+            { id: 'T000', short: 'OVR', type: 'OVERVIEW', scene: 'ALL SCENES', label: 'AUTUMN ECLIPSE COMPILER', text: 'Browse through the complete collection of Autumn Eclipse visual prompts. Select a specific film stock simulation from the continuous feed below to execute parameter overrides.', num: '00/12' },
+            { id: 'T001', short: 'UBN', type: 'STILL', scene: 'URBAN NOIR', label: 'GOLDEN WIDE-ANGLE', text: 'A cinematic wide-angle photograph of an old cinema marquee at dusk, glowing faintly with golden neon, rain-slicked pavement reflecting the light, a figure in a trench coat walking away. Kodak 500T simulation.', num: '01/12' },
+            { id: 'T002', short: 'NRE', type: 'STILL', scene: 'JAZZ CLUB', label: 'AMBER CLOSE-UP', text: 'A detailed close-up of a dimly lit vintage jazz club. A musician with their back turned is playing a golden saxophone, bathed in a tight pool of amber light. The keys of the instrument and a half-empty glass of whiskey are caught in sharp, warm highlights. The rest of the club is in deep, warm shadows.', num: '02/12' },
+            { id: 'T003', short: 'CIN', type: 'MOTION', scene: 'LATE NIGHT', label: 'SILVER MONOCHROME', text: 'COMMAND: PUSH IN. A dramatic, high-contrast monochrome shot inside an old diner at 2 AM. Heavy film grain, stark shadows cutting across empty booths, a solitary coffee cup steaming under a harsh overhead light. Continuous motion.', num: '03/12' },
+            { id: 'T004', short: 'FOG', type: 'STILL', scene: 'MORNING FOG', label: 'ETHEREAL DIFFUSION', text: 'Soft, diffused morning light filtering through dense pine trees. The forest floor is covered in thick fog, creating a washed-out, pastel-like color palette with low contrast and airy atmosphere. Shot on 35mm lens.', num: '04/12' },
+            { id: 'T005', short: 'SUB', type: 'STILL', scene: 'SUBWAY CAR', label: 'SOMBER COOL', text: 'Interior of an empty subway car under fluorescent lights. Cyan and cool green color grading. A rain-streaked window reveals blurred city lights passing by. Melancholic and isolated mood. Heavy halation.', num: '05/12' },
+            { id: 'T006', short: 'MKT', type: 'MOTION', scene: 'NIGHT MARKET', label: 'VIBRANT SATURATION', text: 'COMMAND: TRACK LATERAL. Hyper-saturated colors of a bustling Asian night market. Neon signs in magenta and cyan reflect off wet pavement. Intentional motion blur on the crowds, keeping a brightly lit food stall in sharp focus.', num: '06/12' }
+        ];
+
+        const carousel = document.getElementById('carousel');
+        const filmTrack = document.getElementById('film-track');
+        const contentWrapper = document.getElementById('content-wrapper');
+        const copyBtn = document.getElementById('copy-btn');
+        const toast = document.getElementById('toast');
+        
+        let activeIndex = 1; // Start on UBN
+        let itemWidth = 90;  // Fixed width for frame slots
+        let isTransitioning = false;
+        let audioCtx;
+
+        // --- Audio & Haptics ---
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTick() {
+            // Enhanced mechanical click-clack haptics
+            if (navigator.vibrate) navigator.vibrate([15, 40, 10]);
+
+            // Low, woody mechanical tick
+            if (audioCtx) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.03);
+                
+                gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+                
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.03);
+            }
+        }
+
+        document.body.addEventListener('touchstart', initAudio, { once: true });
+        document.body.addEventListener('click', initAudio, { once: true });
+
+        function showToastMsg(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1500);
+        }
+
+        // --- UI Rendering ---
+        function renderCarousel() {
+            filmTrack.innerHTML = '';
+            
+            // Set padding directly on the scrolling track so it snaps center perfectly
+            const paddingSides = `calc(50vw - ${itemWidth / 2}px)`;
+            filmTrack.style.paddingLeft = paddingSides;
+            filmTrack.style.paddingRight = paddingSides;
+
+            promptsData.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.style.width = `${itemWidth}px`;
+                div.style.height = '72px'; // Leaves room for top/bottom perfs
+                
+                // Base structure for the film frame
+                div.dataset.index = index;
+                
+                const shortText = document.createElement('div');
+                shortText.className = 'text-xl font-black tracking-widest';
+                shortText.innerText = item.short;
+                
+                const typeText = document.createElement('div');
+                typeText.className = 'text-[8px] mt-1 tracking-[0.2em] font-mono opacity-80';
+                typeText.innerText = item.type;
+
+                div.appendChild(shortText);
+                div.appendChild(typeText);
+
+                div.addEventListener('click', () => scrollToIndex(index));
+                filmTrack.appendChild(div);
+            });
+            
+            updateVisualStyles(activeIndex);
+        }
+
+        function updateVisualStyles(newActiveIndex) {
+            const items = filmTrack.children;
+            Array.from(items).forEach((el, index) => {
+                if (index === newActiveIndex) {
+                    // Active state: Glowing inner frame
+                    el.className = `carousel-item flex-shrink-0 flex flex-col justify-center items-center rounded-[4px] transition-all duration-300 cursor-pointer select-none mx-[1px] bg-gradient-to-b from-[#ffcf85] to-[#f4a124] text-[#1a110a] border border-[#ffe0b2] shadow-[0_0_15px_rgba(247,182,84,0.5)] scale-[1.02] z-10`;
+                } else {
+                    // Inactive state: Dark cell
+                    el.className = `carousel-item flex-shrink-0 flex flex-col justify-center items-center rounded-[4px] transition-all duration-300 cursor-pointer select-none mx-[1px] bg-[#140d08] text-[#7a6a58] border border-[#2a1d12] opacity-70 hover:opacity-100 z-0`;
+                }
+            });
+        }
+
+        function renderPills(data) {
+            const pillsContainer = document.getElementById('meta-pills');
+            const pills = [data.scene, data.type, data.num];
+            
+            pillsContainer.innerHTML = pills.map(pill => 
+                `<span class="inline-flex items-center px-3 py-1 border border-[#3a3228] rounded-full text-[9px] font-black tracking-widest uppercase text-[#a39481] bg-[#120f0d]">${pill}</span>`
+            ).join('');
+        }
+
+        function updateContent(index) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            
+            const data = promptsData[index];
+            const contentWrap = document.getElementById('content-wrapper');
+            
+            // Fade out
+            contentWrap.classList.add('content-hidden');
+            
+            setTimeout(() => {
+                // Update text
+                document.getElementById('activeId').innerText = data.id;
+                document.getElementById('activeLabel').innerText = data.label;
+                document.getElementById('prompt-text').innerText = data.text;
+                renderPills(data);
+                
+                // Fade in
+                contentWrap.classList.remove('content-hidden');
+                
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 200);
+            }, 150);
+        }
+
+        // --- Scroll Logic ---
+        function scrollToIndex(index) {
+            const itemTotalWidth = itemWidth + 2; // width + 1px mx on each side
+            const targetScroll = index * itemTotalWidth;
+            
+            carousel.scrollTo({
+                left: targetScroll,
+                behavior: 'smooth'
+            });
+        }
+
+        let scrollTimeout;
+        let lastTickIndex = -1;
+
+        carousel.addEventListener('scroll', () => {
+            const itemTotalWidth = itemWidth + 2;
+            let rawIndex = Math.round(carousel.scrollLeft / itemTotalWidth);
+            let newIndex = Math.max(0, Math.min(rawIndex, promptsData.length - 1));
+
+            // Tick sound on index change
+            if (newIndex !== lastTickIndex) {
+                if (lastTickIndex !== -1) playTick();
+                lastTickIndex = newIndex;
+            }
+
+            if (newIndex !== activeIndex) {
+                activeIndex = newIndex;
+                updateVisualStyles(activeIndex);
+                
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    updateContent(activeIndex);
+                }, 100);
+            }
+        }, { passive: true });
+
+        // --- Copy Action ---
+        copyBtn.addEventListener('click', () => {
+            const textToCopy = document.getElementById('prompt-text').innerText;
+            if (navigator.vibrate) navigator.vibrate(20);
+
+            try {
+                navigator.clipboard.writeText(textToCopy);
+                showToastMsg('PROMPT COPIED');
+            } catch (err) {
+                const el = document.createElement('textarea');
+                el.value = textToCopy;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                showToastMsg('PROMPT COPIED');
+            }
+        });
+
+        // Initialize
+        renderCarousel();
+        // Force snap immediately on load
+        carousel.style.scrollBehavior = 'auto';
+        scrollToIndex(activeIndex);
+        setTimeout(() => {
+            carousel.style.scrollBehavior = 'smooth';
+            lastTickIndex = activeIndex;
+            updateContent(activeIndex);
+        }, 50);
+
+    </script>
+</body>
+</html>
+
+
