@@ -20,6 +20,9 @@ function buildHtml(payload) {
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070503'/%3E%3Crect x='10' y='14' width='44' height='36' rx='6' fill='%231b1209' stroke='%23f7b654' stroke-width='3'/%3E%3Crect x='16' y='22' width='32' height='20' rx='2' fill='%23f7b654' opacity='.92'/%3E%3Cg fill='%23070503'%3E%3Crect x='6' y='10' width='6' height='8' rx='2'/%3E%3Crect x='6' y='22' width='6' height='8' rx='2'/%3E%3Crect x='6' y='34' width='6' height='8' rx='2'/%3E%3Crect x='52' y='10' width='6' height='8' rx='2'/%3E%3Crect x='52' y='22' width='6' height='8' rx='2'/%3E%3Crect x='52' y='34' width='6' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E">
   <style>
     :root {
+      --shell-h: 100vh;
+      --reel-h: 168px;
+      --bottom-safe: env(safe-area-inset-bottom, 0px);
       --bg: #050403;
       --bg-top: #120d08;
       --panel: #0c0907;
@@ -56,10 +59,16 @@ function buildHtml(payload) {
     }
 
     body {
-      min-height: 100vh;
+      min-height: var(--shell-h);
       overflow: hidden;
       overscroll-behavior: none;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    @supports (height: 100dvh) {
+      :root {
+        --shell-h: 100dvh;
+      }
     }
 
     button,
@@ -68,9 +77,9 @@ function buildHtml(payload) {
     }
 
     .shell {
-      height: 100vh;
+      height: var(--shell-h);
       display: grid;
-      grid-template-rows: minmax(0, 1fr) 168px;
+      grid-template-rows: minmax(0, 1fr) calc(var(--reel-h) + var(--bottom-safe));
     }
 
     .prompt-pane {
@@ -249,6 +258,8 @@ function buildHtml(payload) {
         radial-gradient(circle at center, rgba(255, 214, 147, 0.18), transparent 42%),
         linear-gradient(180deg, #080604, #040302);
       overflow: hidden;
+      min-height: calc(var(--reel-h) + var(--bottom-safe));
+      padding-bottom: var(--bottom-safe);
     }
 
     .film-glow {
@@ -287,7 +298,7 @@ function buildHtml(payload) {
       position: relative;
       z-index: 2;
       width: 100%;
-      height: 100%;
+      height: calc(100% - var(--bottom-safe));
       overflow-x: auto;
       display: flex;
       align-items: center;
@@ -490,7 +501,7 @@ function buildHtml(payload) {
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 184px;
+      bottom: calc(var(--reel-h) + var(--bottom-safe) + 16px);
       transform: translateX(-50%) translateY(12px);
       border-radius: 999px;
       padding: 10px 14px;
@@ -513,18 +524,6 @@ function buildHtml(payload) {
     }
 
     @media (max-width: 820px) {
-      .prompt-head {
-        grid-template-columns: 1fr;
-      }
-
-      .head-actions {
-        justify-content: flex-start;
-      }
-
-      .head-actions .btn {
-        min-width: 96px;
-      }
-
       .active-id {
         font-size: 1rem;
       }
@@ -535,8 +534,8 @@ function buildHtml(payload) {
     }
 
     @media (max-width: 640px) {
-      .shell {
-        grid-template-rows: minmax(0, 1fr) 154px;
+      :root {
+        --reel-h: 148px;
       }
 
       .prompt-pane {
@@ -545,12 +544,36 @@ function buildHtml(payload) {
       }
 
       .prompt-head {
+        gap: 8px;
         padding-left: 10px;
         padding-right: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
       }
 
       .prompt-text {
         font-size: 0.77rem;
+      }
+
+      .active-id {
+        font-size: 0.9rem;
+      }
+
+      .active-label {
+        margin-top: 2px;
+        font-size: 0.78rem;
+      }
+
+      .active-slug {
+        margin-top: 3px;
+        font-size: 0.58rem;
+      }
+
+      .btn {
+        min-height: 30px;
+        padding: 0 10px;
+        border-radius: 10px;
+        font-size: 0.58rem;
       }
 
       .sline {
@@ -567,11 +590,7 @@ function buildHtml(payload) {
       }
 
       .film-track {
-        margin-top: 26px;
-      }
-
-      .toast {
-        bottom: 168px;
+        margin-top: 18px;
       }
     }
 
@@ -945,7 +964,7 @@ function buildHtml(payload) {
       });
       window.setTimeout(function () {
         el.boot.classList.add('done');
-      }, 1180);
+      }, 2200);
     }
 
     function loadEmbedded() {
