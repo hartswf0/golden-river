@@ -53,6 +53,16 @@ Each operator folder contains:
 - `lab/notes/`
 - `lab/shot-plan.template.json`
 
+## Leaderboards
+
+Use [aggregate-scorecards.js](/Users/gaia/GOLDEN-RIVER/scripts/aggregate-scorecards.js) to generate real rankings from filled scorecards.
+
+```bash
+node /Users/gaia/GOLDEN-RIVER/scripts/aggregate-scorecards.js
+```
+
+It scans filled operator scorecards, ignores untouched blanks, ranks each benchmark case using the best gate-passing run per operator, and writes generated outputs under `operator-lab/benchmarks/leaderboards/`.
+
 ## Prompt Differential
 
 The repo includes a dedicated protocol at [prompt-differential.protocol.md](/Users/gaia/GOLDEN-RIVER/operator-lab/benchmarks/prompt-differential.protocol.md).

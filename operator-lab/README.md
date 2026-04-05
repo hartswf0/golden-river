@@ -40,6 +40,8 @@ Shared benchmark packs live under `operator-lab/benchmarks/` with:
 - `leaderboard.template.csv` for result logging
 - `prompt-differential.protocol.md` for same-operator revision analysis
 - `scripts/prompt-diff.js` for grounded `Delta P` calculation
+- `scripts/aggregate-scorecards.js` for per-pack leaderboard generation
+- `operator-lab/benchmarks/leaderboards/` for generated rankings
 
 ## Standard Loop
 1. Pick one benchmark pack that matches the operator job.
@@ -47,7 +49,8 @@ Shared benchmark packs live under `operator-lab/benchmarks/` with:
 3. Run all contenders under the same controls.
 4. Fill in the human scorecard and the JSON scorecard.
 5. Reject any run that fails a hard gate.
-6. Rank the survivors by weighted score and log the result in the leaderboard.
+6. Run `node /Users/gaia/GOLDEN-RIVER/scripts/aggregate-scorecards.js` to generate case and pack leaderboards.
+7. Rank the survivors by weighted score and log any promotion decision.
 
 Regenerate with:
 

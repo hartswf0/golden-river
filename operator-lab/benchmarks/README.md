@@ -24,4 +24,6 @@ Use these benchmark packs to compare operators that do the same job on the same 
 - `leaderboard.template.csv` for cross-operator result logging
 - `prompt-differential.protocol.md` for revision-level delta analysis
 - `scripts/prompt-diff.js` for grounded prompt-difference measurement
+- `scripts/aggregate-scorecards.js` for generated per-pack leaderboards
+- `leaderboards/` for generated ranking outputs
 

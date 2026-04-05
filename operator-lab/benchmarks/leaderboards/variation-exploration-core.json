@@ -1,0 +1,60 @@
+{
+  "benchmark_pack_id": "variation-exploration-core",
+  "benchmark_pack_label": "Variation Exploration",
+  "track_id": "variation-exploration",
+  "purpose": "Find the operator that generates the widest useful option spread while keeping enough anchor continuity to remain usable.",
+  "comparable_rule": "Compare only against operators that intentionally branch, mutate, or widen the option space.",
+  "decision_rule": "Run the same benchmark case across eligible operators. Eliminate any run that fails a hard gate. Rank the survivors by weighted score.",
+  "scoring_formula": "pack_score = average_passed_case_score * (passed_cases / total_cases_in_pack)",
+  "total_runs": 0,
+  "ranked_operator_count": 0,
+  "case_results": [
+    {
+      "case_id": "case-001",
+      "title": "Three-way branch",
+      "objective": "Generate three clearly different but still on-brief options.",
+      "deliverable": "controlled variant set",
+      "notes": "Use for option spread.",
+      "total_submissions": 0,
+      "ranked_count": 0,
+      "failed_count": 0,
+      "incomplete_count": 0,
+      "winner": null,
+      "ranked": [],
+      "failed": [],
+      "incomplete": []
+    },
+    {
+      "case_id": "case-002",
+      "title": "Warm-start divergence",
+      "objective": "Branch from a baseline without breaking its anchor identity.",
+      "deliverable": "controlled variant set",
+      "notes": "Use for anchor retention.",
+      "total_submissions": 0,
+      "ranked_count": 0,
+      "failed_count": 0,
+      "incomplete_count": 0,
+      "winner": null,
+      "ranked": [],
+      "failed": [],
+      "incomplete": []
+    },
+    {
+      "case_id": "case-003",
+      "title": "Selection pressure",
+      "objective": "Produce options that are distinct enough to rank cleanly.",
+      "deliverable": "controlled variant set plus shortlist",
+      "notes": "Use for selection logic.",
+      "total_submissions": 0,
+      "ranked_count": 0,
+      "failed_count": 0,
+      "incomplete_count": 0,
+      "winner": null,
+      "ranked": [],
+      "failed": [],
+      "incomplete": []
+    }
+  ],
+  "pack_ranking": [],
+  "pack_winner": null
+}

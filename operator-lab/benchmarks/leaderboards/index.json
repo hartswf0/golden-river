@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-04-05T17:43:20.844Z",
+  "root": "/Users/gaia/GOLDEN-RIVER",
+  "scorecard_path_count": 90,
+  "parsed_run_count": 0,
+  "ignored_template_count": 90,
+  "ranked_run_count": 0,
+  "failed_run_count": 0,
+  "incomplete_run_count": 0,
+  "packs": [
+    {
+      "benchmark_pack_id": "differential-analysis-core",
+      "benchmark_pack_label": "Differential Analysis",
+      "ranked_operator_count": 0,
+      "total_runs": 0,
+      "pack_winner": null,
+      "output_json_rel": "operator-lab/benchmarks/leaderboards/differential-analysis-core.json",
+      "output_md_rel": "operator-lab/benchmarks/leaderboards/differential-analysis-core.md"
+    },
+    {
+      "benchmark_pack_id": "prompt-transformation-core",
+      "benchmark_pack_label": "Prompt Transformation",
+      "ranked_operator_count": 0,
+      "total_runs": 0,
+      "pack_winner": null,
+      "output_json_rel": "operator-lab/benchmarks/leaderboards/prompt-transformation-core.json",
+      "output_md_rel": "operator-lab/benchmarks/leaderboards/prompt-transformation-core.md"
+    },
+    {
+      "benchmark_pack_id": "render-generation-core",
+      "benchmark_pack_label": "Render Generation",
+      "ranked_operator_count": 0,
+      "total_runs": 0,
+      "pack_winner": null,
+      "output_json_rel": "operator-lab/benchmarks/leaderboards/render-generation-core.json",
+      "output_md_rel": "operator-lab/benchmarks/leaderboards/render-generation-core.md"
+    },
+    {
+      "benchmark_pack_id": "structural-extraction-core",
+      "benchmark_pack_label": "Structural Extraction",
+      "ranked_operator_count": 0,
+      "total_runs": 0,
+      "pack_winner": null,
+      "output_json_rel": "operator-lab/benchmarks/leaderboards/structural-extraction-core.json",
+      "output_md_rel": "operator-lab/benchmarks/leaderboards/structural-extraction-core.md"
+    },
+    {
+      "benchmark_pack_id": "variation-exploration-core",
+      "benchmark_pack_label": "Variation Exploration",
+      "ranked_operator_count": 0,
+      "total_runs": 0,
+      "pack_winner": null,
+      "output_json_rel": "operator-lab/benchmarks/leaderboards/variation-exploration-core.json",
+      "output_md_rel": "operator-lab/benchmarks/leaderboards/variation-exploration-core.md"
+    }
+  ]
+}

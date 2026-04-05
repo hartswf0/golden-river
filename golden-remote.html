@@ -220,63 +220,28 @@
     .tok-string { color: var(--tok-string); }
     .tok-comment { color: var(--tok-comment); font-style: italic; }
 
-    .menu-head {
+    .menu-toolbar {
       display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 8px;
+      grid-template-columns: auto auto auto minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
       align-items: center;
       padding: 8px;
       border-bottom: 2px solid var(--line);
       background: #fff;
     }
 
-    .menu-title {
-      margin: 0;
-      font-size: 0.96rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-weight: 900;
-      line-height: 1;
-    }
-
     .menu-count {
-      justify-self: end;
       font-size: 0.68rem;
       color: var(--muted);
       letter-spacing: 0.07em;
       text-transform: uppercase;
       font-weight: 800;
+      white-space: nowrap;
     }
 
-    .menu-actions {
-      padding: 8px;
-      border-bottom: 2px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      background: var(--panel);
-    }
-
-    .filters {
-      padding: 8px;
-      border-bottom: 2px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      background: #f2eee6;
-    }
-
-    .filter-field {
-      display: grid;
-      gap: 4px;
-    }
-
-    .filter-label {
-      font-size: 0.58rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 800;
+    .nav-btn {
+      min-width: 38px;
+      padding: 0;
     }
 
     .filter-select {
@@ -427,36 +392,55 @@
         bottom: 0;
         z-index: 50;
         display: grid;
-        grid-template-rows: auto auto auto minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
         max-height: 38svh;
         box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.08);
       }
-      .prompt-head,
-      .menu-head,
-      .menu-actions,
-      .filters {
-        padding: 6px;
+      .prompt-head {
+        padding: 5px 6px;
       }
-      .menu-head {
-        gap: 6px;
+      .prompt-head > div {
+        min-width: 0;
       }
-      .menu-title {
-        font-size: 0.8rem;
-        letter-spacing: 0.12em;
+      .menu-toolbar {
+        gap: 4px;
+        padding: 4px 6px;
+        grid-template-columns: auto 28px 28px minmax(0, 1fr) minmax(0, 1fr);
       }
       .menu-count {
-        font-size: 0.62rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.05em;
       }
-      .menu-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .filters { gap: 4px; }
       .operator-meta { display: none; }
       .btn {
-        min-height: 34px;
+        min-height: 30px;
         font-size: 0.62rem;
       }
-      .btn.primary { min-width: 72px; }
-      .active-id { font-size: 0.92rem; }
-      .active-label { font-size: 0.72rem; }
+      .btn.primary { min-width: 68px; }
+      .nav-btn {
+        min-width: 28px;
+        min-height: 28px;
+        border-width: 1px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+      }
+      .filter-select {
+        min-height: 28px;
+        border-width: 1px;
+        border-radius: 8px;
+        font-size: 0.66rem;
+        padding: 0 6px;
+      }
+      .active-id {
+        font-size: 0.88rem;
+        line-height: 1.05;
+      }
+      .active-label {
+        font-size: 0.68rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
       .sline { grid-template-columns: 36px minmax(0, 1fr); }
       .ln {
         font-size: 0.62rem;
@@ -473,7 +457,7 @@
         min-height: 0;
         max-height: none;
       }
-      .row { padding: 7px 6px; }
+      .row { padding: 6px; }
       .rid {
         min-width: 44px;
         font-size: 0.64rem;
@@ -482,8 +466,8 @@
       .rlabel { font-size: 0.72rem; }
       .rmeta { font-size: 0.52rem; }
       .group-head {
-        padding: 5px 6px;
-        font-size: 0.56rem;
+        padding: 4px 6px;
+        font-size: 0.54rem;
       }
     }
   </style>
@@ -505,25 +489,12 @@
       </section>
 
       <section class="pane menu-pane" aria-label="Operator menu">
-        <div class="menu-head">
-          <h1 class="menu-title">Operators</h1>
-          <div id="count" class="menu-count">0 / 0</div>
-        </div>
-
-        <div class="menu-actions">
-          <button id="prevBtn" class="btn" type="button">Prev</button>
-          <button id="nextBtn" class="btn" type="button">Next</button>
-        </div>
-
-        <div class="filters" aria-label="Operator filters">
-          <label class="filter-field">
-            <span class="filter-label">Family</span>
-            <select id="familyFilter" class="filter-select"></select>
-          </label>
-          <label class="filter-field">
-            <span class="filter-label">Type</span>
-            <select id="typeFilter" class="filter-select"></select>
-          </label>
+        <div class="menu-toolbar" aria-label="Operator controls">
+          <div id="count" class="menu-count">0/0</div>
+          <button id="prevBtn" class="btn nav-btn" type="button" aria-label="Previous operator" title="Previous operator">‹</button>
+          <button id="nextBtn" class="btn nav-btn" type="button" aria-label="Next operator" title="Next operator">›</button>
+          <select id="familyFilter" class="filter-select" aria-label="Filter by family"></select>
+          <select id="typeFilter" class="filter-select" aria-label="Filter by type"></select>
         </div>
 
         <div id="rows" class="rows"></div>
@@ -536,7 +507,7 @@
   <script id="embeddedTemplates" type="application/json">
 {
   "generated_from": "Google Keep Document.md",
-  "generated_at": "2026-04-05T04:02:22.831Z",
+  "generated_at": "2026-04-05T17:43:41.371Z",
   "instruction_count": 30,
   "families": [
     {
@@ -5356,7 +5327,7 @@
     }
 
     function renderCount() {
-      el.count.textContent = `${state.filtered.length} / ${state.templates.length}`;
+      el.count.textContent = `${state.filtered.length}/${state.templates.length}`;
     }
 
     function renderPromptMeta() {
@@ -5430,12 +5401,12 @@
       const types = collectCounts('type_slug', 'type_label');
 
       el.familyFilter.innerHTML = [
-        '<option value="all">All Families</option>',
+        '<option value="all">Family</option>',
         ...families.map((item) => `<option value="${escapeHtml(item.value)}">${escapeHtml(item.label)} (${item.count})</option>`)
       ].join('');
 
       el.typeFilter.innerHTML = [
-        '<option value="all">All Types</option>',
+        '<option value="all">Type</option>',
         ...types.map((item) => `<option value="${escapeHtml(item.value)}">${escapeHtml(item.label)} (${item.count})</option>`)
       ].join('');
 
@@ -5458,8 +5429,9 @@
         return;
       }
 
+      const showFamilyHeads = state.filters.family === 'all';
       el.rows.innerHTML = state.filtered.map((t, i) => {
-        const familyHead = i === 0 || state.filtered[i - 1].family_slug !== t.family_slug
+        const familyHead = showFamilyHeads && (i === 0 || state.filtered[i - 1].family_slug !== t.family_slug)
           ? `<div class="group-head">${escapeHtml(t.family_label)}</div>`
           : '';
         const meta = [
