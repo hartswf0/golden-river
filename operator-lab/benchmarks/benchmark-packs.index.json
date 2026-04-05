@@ -1,0 +1,37 @@
+[
+  {
+    "benchmark_pack_id": "render-generation-core",
+    "track_id": "render-generation",
+    "track_label": "Render Generation",
+    "benchmark_pack_rel": "operator-lab/benchmarks/render-generation-core/benchmark-pack.template.json",
+    "operator_count": 5
+  },
+  {
+    "benchmark_pack_id": "structural-extraction-core",
+    "track_id": "structural-extraction",
+    "track_label": "Structural Extraction",
+    "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+    "operator_count": 17
+  },
+  {
+    "benchmark_pack_id": "differential-analysis-core",
+    "track_id": "differential-analysis",
+    "track_label": "Differential Analysis",
+    "benchmark_pack_rel": "operator-lab/benchmarks/differential-analysis-core/benchmark-pack.template.json",
+    "operator_count": 6
+  },
+  {
+    "benchmark_pack_id": "prompt-transformation-core",
+    "track_id": "prompt-transformation",
+    "track_label": "Prompt Transformation",
+    "benchmark_pack_rel": "operator-lab/benchmarks/prompt-transformation-core/benchmark-pack.template.json",
+    "operator_count": 1
+  },
+  {
+    "benchmark_pack_id": "variation-exploration-core",
+    "track_id": "variation-exploration",
+    "track_label": "Variation Exploration",
+    "benchmark_pack_rel": "operator-lab/benchmarks/variation-exploration-core/benchmark-pack.template.json",
+    "operator_count": 1
+  }
+]

@@ -1,6 +1,6 @@
 {
   "generated_from": "Google Keep Document.md",
-  "generated_at": "2026-04-05T02:40:30.079Z",
+  "generated_at": "2026-04-05T04:02:22.831Z",
   "instruction_count": 30,
   "families": [
     {
@@ -154,8 +154,99 @@
         "inputs_dir_rel": "operator-lab/operators/t009-cd-cook-ding/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t009-cd-cook-ding/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t009-cd-cook-ding/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t009-cd-cook-ding/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t009-cd-cook-ding/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t009-cd-cook-ding/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -220,8 +311,99 @@
         "inputs_dir_rel": "operator-lab/operators/t008-jf-jointfinder/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t008-jf-jointfinder/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t008-jf-jointfinder/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t008-jf-jointfinder/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t008-jf-jointfinder/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t008-jf-jointfinder/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -282,8 +464,99 @@
         "inputs_dir_rel": "operator-lab/operators/t013-blf-bailiff/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t013-blf-bailiff/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t013-blf-bailiff/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t013-blf-bailiff/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t013-blf-bailiff/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t013-blf-bailiff/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -348,8 +621,99 @@
         "inputs_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -406,8 +770,99 @@
         "inputs_dir_rel": "operator-lab/operators/t014-cb1-cutbastard/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t014-cb1-cutbastard/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t014-cb1-cutbastard/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t014-cb1-cutbastard/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t014-cb1-cutbastard/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t014-cb1-cutbastard/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -456,8 +911,99 @@
         "inputs_dir_rel": "operator-lab/operators/t018-sg-shotgoblin/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t018-sg-shotgoblin/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t018-sg-shotgoblin/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t018-sg-shotgoblin/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t018-sg-shotgoblin/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t018-sg-shotgoblin/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -522,8 +1068,99 @@
         "inputs_dir_rel": "operator-lab/operators/t011-c10-cineosis/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t011-c10-cineosis/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t011-c10-cineosis/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t011-c10-cineosis/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t011-c10-cineosis/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t011-c10-cineosis/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -584,8 +1221,100 @@
         "inputs_dir_rel": "operator-lab/operators/t016-tf-titan-forge/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t016-tf-titan-forge/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t016-tf-titan-forge/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t016-tf-titan-forge/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t016-tf-titan-forge/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t016-tf-titan-forge/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "render-generation",
+        "track_label": "Render Generation",
+        "benchmark_pack_id": "render-generation-core",
+        "benchmark_pack_label": "Render Generation",
+        "benchmark_pack_rel": "operator-lab/benchmarks/render-generation-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose main job is generating final cinematic prompts or render-ready scene outputs.",
+        "purpose": "Find the operator that best converts the same brief into a render-ready cinematic prompt without identity drift or format failure.",
+        "run_controls": [
+          "same benchmark case",
+          "same model family",
+          "same aspect ratio or duration target",
+          "same seed policy",
+          "same sample count",
+          "temperature locked for the whole pack"
+        ],
+        "hard_gates": [
+          {
+            "id": "deliverable_complete",
+            "label": "Deliverable complete",
+            "question": "Did the operator return the requested deliverable in the required format?"
+          },
+          {
+            "id": "brief_respected",
+            "label": "Brief respected",
+            "question": "Did the output keep the required subject, location, and action anchors?"
+          },
+          {
+            "id": "major_drift_absent",
+            "label": "No major drift",
+            "question": "Did the output avoid obvious contradictions, hallucinated subjects, or irrelevant scene shifts?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "spec_adherence",
+            "label": "Spec adherence",
+            "weight": 25,
+            "question": "How precisely did the output satisfy the requested deliverable and constraints?"
+          },
+          {
+            "id": "subject_world_retention",
+            "label": "Subject/world retention",
+            "weight": 20,
+            "question": "How well did it preserve identity, world anchors, and key objects?"
+          },
+          {
+            "id": "camera_motion_control",
+            "label": "Camera/motion control",
+            "weight": 20,
+            "question": "How usable and controllable are the camera and motion instructions?"
+          },
+          {
+            "id": "visual_specificity",
+            "label": "Visual specificity",
+            "weight": 20,
+            "question": "How concrete, filmable, and non-generic is the scene language?"
+          },
+          {
+            "id": "drift_resistance",
+            "label": "Drift resistance",
+            "weight": 15,
+            "question": "How well does it avoid ambiguity, contradiction, or prompt bloat?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Anchor fidelity",
+            "objective": "Hold one subject, one location, and one action with minimal drift.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for clean identity retention tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Camera pressure",
+            "objective": "Express camera, blocking, and motion clearly under a constrained shot brief.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for controllability tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Atmosphere without bloat",
+            "objective": "Produce dense scene specificity without vague adjectives or dead text.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for concise richness tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -646,8 +1375,99 @@
         "inputs_dir_rel": "operator-lab/operators/t019-ac-apex-carto/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t019-ac-apex-carto/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t019-ac-apex-carto/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t019-ac-apex-carto/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t019-ac-apex-carto/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t019-ac-apex-carto/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -708,8 +1528,99 @@
         "inputs_dir_rel": "operator-lab/operators/t023-ax7-apex-cineosis/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t023-ax7-apex-cineosis/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t023-ax7-apex-cineosis/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t023-ax7-apex-cineosis/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t023-ax7-apex-cineosis/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t023-ax7-apex-cineosis/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -770,8 +1681,99 @@
         "inputs_dir_rel": "operator-lab/operators/t024-ax6-apex-cineosis/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t024-ax6-apex-cineosis/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t024-ax6-apex-cineosis/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t024-ax6-apex-cineosis/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t024-ax6-apex-cineosis/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t024-ax6-apex-cineosis/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -832,8 +1834,99 @@
         "inputs_dir_rel": "operator-lab/operators/t025-am-apex-matrix/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t025-am-apex-matrix/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t025-am-apex-matrix/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t025-am-apex-matrix/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t025-am-apex-matrix/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t025-am-apex-matrix/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -890,8 +1983,99 @@
         "inputs_dir_rel": "operator-lab/operators/t022-sb-scene-blueprint/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t022-sb-scene-blueprint/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t022-sb-scene-blueprint/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t022-sb-scene-blueprint/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t022-sb-scene-blueprint/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t022-sb-scene-blueprint/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -952,8 +2136,99 @@
         "inputs_dir_rel": "operator-lab/operators/t015-ss-stepstone/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t015-ss-stepstone/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t015-ss-stepstone/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t015-ss-stepstone/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t015-ss-stepstone/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t015-ss-stepstone/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1006,8 +2281,99 @@
         "inputs_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "variation-exploration",
+        "track_label": "Variation Exploration",
+        "benchmark_pack_id": "variation-exploration-core",
+        "benchmark_pack_label": "Variation Exploration",
+        "benchmark_pack_rel": "operator-lab/benchmarks/variation-exploration-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that intentionally branch, mutate, or widen the option space.",
+        "purpose": "Find the operator that generates the widest useful option spread while keeping enough anchor continuity to remain usable.",
+        "run_controls": [
+          "same base brief",
+          "same branch count",
+          "same model family",
+          "same seed policy",
+          "same downstream selector"
+        ],
+        "hard_gates": [
+          {
+            "id": "shared_anchor_present",
+            "label": "Shared anchor present",
+            "question": "Do all branches preserve the required shared anchor?"
+          },
+          {
+            "id": "variants_distinct",
+            "label": "Variants distinct",
+            "question": "Are the branches actually meaningfully different?"
+          },
+          {
+            "id": "branch_outputs_usable",
+            "label": "Branch outputs usable",
+            "question": "Can each branch be used without major cleanup?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "option_spread",
+            "label": "Option spread",
+            "weight": 25,
+            "question": "How much useful diversity exists across the options?"
+          },
+          {
+            "id": "anchor_retention",
+            "label": "Anchor retention",
+            "weight": 20,
+            "question": "How well are shared anchors preserved across variants?"
+          },
+          {
+            "id": "branch_quality",
+            "label": "Branch quality",
+            "weight": 20,
+            "question": "How individually strong are the variants?"
+          },
+          {
+            "id": "selection_readiness",
+            "label": "Selection readiness",
+            "weight": 20,
+            "question": "How easy is it to choose among the variants?"
+          },
+          {
+            "id": "drift_control",
+            "label": "Drift control",
+            "weight": 15,
+            "question": "How well does the operator avoid random nonsense while branching?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Three-way branch",
+            "objective": "Generate three clearly different but still on-brief options.",
+            "deliverable": "controlled variant set",
+            "notes": "Use for option spread."
+          },
+          {
+            "id": "case-002",
+            "title": "Warm-start divergence",
+            "objective": "Branch from a baseline without breaking its anchor identity.",
+            "deliverable": "controlled variant set",
+            "notes": "Use for anchor retention."
+          },
+          {
+            "id": "case-003",
+            "title": "Selection pressure",
+            "objective": "Produce options that are distinct enough to rank cleanly.",
+            "deliverable": "controlled variant set plus shortlist",
+            "notes": "Use for selection logic."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1072,8 +2438,100 @@
         "inputs_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "render-generation",
+        "track_label": "Render Generation",
+        "benchmark_pack_id": "render-generation-core",
+        "benchmark_pack_label": "Render Generation",
+        "benchmark_pack_rel": "operator-lab/benchmarks/render-generation-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose main job is generating final cinematic prompts or render-ready scene outputs.",
+        "purpose": "Find the operator that best converts the same brief into a render-ready cinematic prompt without identity drift or format failure.",
+        "run_controls": [
+          "same benchmark case",
+          "same model family",
+          "same aspect ratio or duration target",
+          "same seed policy",
+          "same sample count",
+          "temperature locked for the whole pack"
+        ],
+        "hard_gates": [
+          {
+            "id": "deliverable_complete",
+            "label": "Deliverable complete",
+            "question": "Did the operator return the requested deliverable in the required format?"
+          },
+          {
+            "id": "brief_respected",
+            "label": "Brief respected",
+            "question": "Did the output keep the required subject, location, and action anchors?"
+          },
+          {
+            "id": "major_drift_absent",
+            "label": "No major drift",
+            "question": "Did the output avoid obvious contradictions, hallucinated subjects, or irrelevant scene shifts?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "spec_adherence",
+            "label": "Spec adherence",
+            "weight": 25,
+            "question": "How precisely did the output satisfy the requested deliverable and constraints?"
+          },
+          {
+            "id": "subject_world_retention",
+            "label": "Subject/world retention",
+            "weight": 20,
+            "question": "How well did it preserve identity, world anchors, and key objects?"
+          },
+          {
+            "id": "camera_motion_control",
+            "label": "Camera/motion control",
+            "weight": 20,
+            "question": "How usable and controllable are the camera and motion instructions?"
+          },
+          {
+            "id": "visual_specificity",
+            "label": "Visual specificity",
+            "weight": 20,
+            "question": "How concrete, filmable, and non-generic is the scene language?"
+          },
+          {
+            "id": "drift_resistance",
+            "label": "Drift resistance",
+            "weight": 15,
+            "question": "How well does it avoid ambiguity, contradiction, or prompt bloat?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Anchor fidelity",
+            "objective": "Hold one subject, one location, and one action with minimal drift.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for clean identity retention tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Camera pressure",
+            "objective": "Express camera, blocking, and motion clearly under a constrained shot brief.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for controllability tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Atmosphere without bloat",
+            "objective": "Produce dense scene specificity without vague adjectives or dead text.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for concise richness tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1138,8 +2596,99 @@
         "inputs_dir_rel": "operator-lab/operators/t030-cp-cinepatch/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t030-cp-cinepatch/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t030-cp-cinepatch/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t030-cp-cinepatch/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t030-cp-cinepatch/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t030-cp-cinepatch/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1204,8 +2753,99 @@
         "inputs_dir_rel": "operator-lab/operators/t002-pw-patchworld/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t002-pw-patchworld/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t002-pw-patchworld/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t002-pw-patchworld/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t002-pw-patchworld/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t002-pw-patchworld/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1250,8 +2890,99 @@
         "inputs_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "prompt-transformation",
+        "track_label": "Prompt Transformation",
+        "benchmark_pack_id": "prompt-transformation-core",
+        "benchmark_pack_label": "Prompt Transformation",
+        "benchmark_pack_rel": "operator-lab/benchmarks/prompt-transformation-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that rewrite, strengthen, steer, or otherwise transform prompts.",
+        "purpose": "Find the operator that most improves a prompt while preserving intent and increasing control.",
+        "run_controls": [
+          "same source prompt",
+          "same target model",
+          "same downstream task",
+          "same output format",
+          "same evaluation prompt for judging"
+        ],
+        "hard_gates": [
+          {
+            "id": "intent_retained",
+            "label": "Intent retained",
+            "question": "Did the transformed prompt keep the original job instead of changing the task?"
+          },
+          {
+            "id": "output_usable",
+            "label": "Output usable",
+            "question": "Is the transformed prompt immediately runnable?"
+          },
+          {
+            "id": "bloat_control",
+            "label": "Bloat controlled",
+            "question": "Did the operator avoid adding decorative or redundant text?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "control_gain",
+            "label": "Control gain",
+            "weight": 25,
+            "question": "How much additional control does the new prompt create?"
+          },
+          {
+            "id": "intent_retention",
+            "label": "Intent retention",
+            "weight": 25,
+            "question": "How well is the original task preserved?"
+          },
+          {
+            "id": "brevity_efficiency",
+            "label": "Brevity efficiency",
+            "weight": 15,
+            "question": "How much useless text was removed or avoided?"
+          },
+          {
+            "id": "operational_clarity",
+            "label": "Operational clarity",
+            "weight": 20,
+            "question": "How directly can a user run the resulting prompt?"
+          },
+          {
+            "id": "testability",
+            "label": "Testability",
+            "weight": 15,
+            "question": "How easy is it to benchmark the transformed prompt against a baseline?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Bloated prompt cleanup",
+            "objective": "Reduce fluff and improve control on a weak prompt.",
+            "deliverable": "rewritten runnable prompt",
+            "notes": "Use for compression and cleanup."
+          },
+          {
+            "id": "case-002",
+            "title": "Constraint injection",
+            "objective": "Add missing constraints without changing the core task.",
+            "deliverable": "rewritten runnable prompt",
+            "notes": "Use for control gain."
+          },
+          {
+            "id": "case-003",
+            "title": "Variant generation",
+            "objective": "Produce several controlled prompt versions and name the strongest one.",
+            "deliverable": "variant set plus best pick",
+            "notes": "Use for selection logic."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1316,8 +3047,100 @@
         "inputs_dir_rel": "operator-lab/operators/t003-rl-river-loop/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t003-rl-river-loop/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t003-rl-river-loop/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t003-rl-river-loop/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t003-rl-river-loop/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t003-rl-river-loop/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "render-generation",
+        "track_label": "Render Generation",
+        "benchmark_pack_id": "render-generation-core",
+        "benchmark_pack_label": "Render Generation",
+        "benchmark_pack_rel": "operator-lab/benchmarks/render-generation-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose main job is generating final cinematic prompts or render-ready scene outputs.",
+        "purpose": "Find the operator that best converts the same brief into a render-ready cinematic prompt without identity drift or format failure.",
+        "run_controls": [
+          "same benchmark case",
+          "same model family",
+          "same aspect ratio or duration target",
+          "same seed policy",
+          "same sample count",
+          "temperature locked for the whole pack"
+        ],
+        "hard_gates": [
+          {
+            "id": "deliverable_complete",
+            "label": "Deliverable complete",
+            "question": "Did the operator return the requested deliverable in the required format?"
+          },
+          {
+            "id": "brief_respected",
+            "label": "Brief respected",
+            "question": "Did the output keep the required subject, location, and action anchors?"
+          },
+          {
+            "id": "major_drift_absent",
+            "label": "No major drift",
+            "question": "Did the output avoid obvious contradictions, hallucinated subjects, or irrelevant scene shifts?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "spec_adherence",
+            "label": "Spec adherence",
+            "weight": 25,
+            "question": "How precisely did the output satisfy the requested deliverable and constraints?"
+          },
+          {
+            "id": "subject_world_retention",
+            "label": "Subject/world retention",
+            "weight": 20,
+            "question": "How well did it preserve identity, world anchors, and key objects?"
+          },
+          {
+            "id": "camera_motion_control",
+            "label": "Camera/motion control",
+            "weight": 20,
+            "question": "How usable and controllable are the camera and motion instructions?"
+          },
+          {
+            "id": "visual_specificity",
+            "label": "Visual specificity",
+            "weight": 20,
+            "question": "How concrete, filmable, and non-generic is the scene language?"
+          },
+          {
+            "id": "drift_resistance",
+            "label": "Drift resistance",
+            "weight": 15,
+            "question": "How well does it avoid ambiguity, contradiction, or prompt bloat?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Anchor fidelity",
+            "objective": "Hold one subject, one location, and one action with minimal drift.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for clean identity retention tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Camera pressure",
+            "objective": "Express camera, blocking, and motion clearly under a constrained shot brief.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for controllability tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Atmosphere without bloat",
+            "objective": "Produce dense scene specificity without vague adjectives or dead text.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for concise richness tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1382,8 +3205,100 @@
         "inputs_dir_rel": "operator-lab/operators/t004-rbd-recordbed/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t004-rbd-recordbed/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t004-rbd-recordbed/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t004-rbd-recordbed/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t004-rbd-recordbed/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t004-rbd-recordbed/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "render-generation",
+        "track_label": "Render Generation",
+        "benchmark_pack_id": "render-generation-core",
+        "benchmark_pack_label": "Render Generation",
+        "benchmark_pack_rel": "operator-lab/benchmarks/render-generation-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose main job is generating final cinematic prompts or render-ready scene outputs.",
+        "purpose": "Find the operator that best converts the same brief into a render-ready cinematic prompt without identity drift or format failure.",
+        "run_controls": [
+          "same benchmark case",
+          "same model family",
+          "same aspect ratio or duration target",
+          "same seed policy",
+          "same sample count",
+          "temperature locked for the whole pack"
+        ],
+        "hard_gates": [
+          {
+            "id": "deliverable_complete",
+            "label": "Deliverable complete",
+            "question": "Did the operator return the requested deliverable in the required format?"
+          },
+          {
+            "id": "brief_respected",
+            "label": "Brief respected",
+            "question": "Did the output keep the required subject, location, and action anchors?"
+          },
+          {
+            "id": "major_drift_absent",
+            "label": "No major drift",
+            "question": "Did the output avoid obvious contradictions, hallucinated subjects, or irrelevant scene shifts?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "spec_adherence",
+            "label": "Spec adherence",
+            "weight": 25,
+            "question": "How precisely did the output satisfy the requested deliverable and constraints?"
+          },
+          {
+            "id": "subject_world_retention",
+            "label": "Subject/world retention",
+            "weight": 20,
+            "question": "How well did it preserve identity, world anchors, and key objects?"
+          },
+          {
+            "id": "camera_motion_control",
+            "label": "Camera/motion control",
+            "weight": 20,
+            "question": "How usable and controllable are the camera and motion instructions?"
+          },
+          {
+            "id": "visual_specificity",
+            "label": "Visual specificity",
+            "weight": 20,
+            "question": "How concrete, filmable, and non-generic is the scene language?"
+          },
+          {
+            "id": "drift_resistance",
+            "label": "Drift resistance",
+            "weight": 15,
+            "question": "How well does it avoid ambiguity, contradiction, or prompt bloat?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Anchor fidelity",
+            "objective": "Hold one subject, one location, and one action with minimal drift.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for clean identity retention tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Camera pressure",
+            "objective": "Express camera, blocking, and motion clearly under a constrained shot brief.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for controllability tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Atmosphere without bloat",
+            "objective": "Produce dense scene specificity without vague adjectives or dead text.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for concise richness tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1448,8 +3363,100 @@
         "inputs_dir_rel": "operator-lab/operators/t001-rb-riverbed/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t001-rb-riverbed/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t001-rb-riverbed/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t001-rb-riverbed/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t001-rb-riverbed/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t001-rb-riverbed/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "render-generation",
+        "track_label": "Render Generation",
+        "benchmark_pack_id": "render-generation-core",
+        "benchmark_pack_label": "Render Generation",
+        "benchmark_pack_rel": "operator-lab/benchmarks/render-generation-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose main job is generating final cinematic prompts or render-ready scene outputs.",
+        "purpose": "Find the operator that best converts the same brief into a render-ready cinematic prompt without identity drift or format failure.",
+        "run_controls": [
+          "same benchmark case",
+          "same model family",
+          "same aspect ratio or duration target",
+          "same seed policy",
+          "same sample count",
+          "temperature locked for the whole pack"
+        ],
+        "hard_gates": [
+          {
+            "id": "deliverable_complete",
+            "label": "Deliverable complete",
+            "question": "Did the operator return the requested deliverable in the required format?"
+          },
+          {
+            "id": "brief_respected",
+            "label": "Brief respected",
+            "question": "Did the output keep the required subject, location, and action anchors?"
+          },
+          {
+            "id": "major_drift_absent",
+            "label": "No major drift",
+            "question": "Did the output avoid obvious contradictions, hallucinated subjects, or irrelevant scene shifts?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "spec_adherence",
+            "label": "Spec adherence",
+            "weight": 25,
+            "question": "How precisely did the output satisfy the requested deliverable and constraints?"
+          },
+          {
+            "id": "subject_world_retention",
+            "label": "Subject/world retention",
+            "weight": 20,
+            "question": "How well did it preserve identity, world anchors, and key objects?"
+          },
+          {
+            "id": "camera_motion_control",
+            "label": "Camera/motion control",
+            "weight": 20,
+            "question": "How usable and controllable are the camera and motion instructions?"
+          },
+          {
+            "id": "visual_specificity",
+            "label": "Visual specificity",
+            "weight": 20,
+            "question": "How concrete, filmable, and non-generic is the scene language?"
+          },
+          {
+            "id": "drift_resistance",
+            "label": "Drift resistance",
+            "weight": 15,
+            "question": "How well does it avoid ambiguity, contradiction, or prompt bloat?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Anchor fidelity",
+            "objective": "Hold one subject, one location, and one action with minimal drift.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for clean identity retention tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Camera pressure",
+            "objective": "Express camera, blocking, and motion clearly under a constrained shot brief.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for controllability tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Atmosphere without bloat",
+            "objective": "Produce dense scene specificity without vague adjectives or dead text.",
+            "deliverable": "single render-ready prompt",
+            "notes": "Use for concise richness tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1510,8 +3517,99 @@
         "inputs_dir_rel": "operator-lab/operators/t021-dc-diffconform/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t021-dc-diffconform/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t021-dc-diffconform/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t021-dc-diffconform/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t021-dc-diffconform/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t021-dc-diffconform/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "differential-analysis",
+        "track_label": "Differential Analysis",
+        "benchmark_pack_id": "differential-analysis-core",
+        "benchmark_pack_label": "Differential Analysis",
+        "benchmark_pack_rel": "operator-lab/benchmarks/differential-analysis-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose job is modeling change, continuity, prompt deltas, or conform logic.",
+        "purpose": "Find the operator that best isolates what changed, what must stay fixed, and how to serialize or prompt the transition.",
+        "run_controls": [
+          "same before/after pair",
+          "same source windows",
+          "same output schema",
+          "same temperature or deterministic decode",
+          "same baseline invariants"
+        ],
+        "hard_gates": [
+          {
+            "id": "invariants_explicit",
+            "label": "Invariants explicit",
+            "question": "Did the output state what must stay fixed across the change?"
+          },
+          {
+            "id": "change_axis_explicit",
+            "label": "Change axis explicit",
+            "question": "Did the output isolate the active change axis or axes?"
+          },
+          {
+            "id": "serialization_honest",
+            "label": "Serialization honest",
+            "question": "Did it avoid pretending to know conform-grade data it does not have?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "change_isolation",
+            "label": "Change isolation",
+            "weight": 25,
+            "question": "How precisely does the output isolate the real difference?"
+          },
+          {
+            "id": "continuity_preservation",
+            "label": "Continuity preservation",
+            "weight": 20,
+            "question": "How well does it preserve the right anchors while changing the right variables?"
+          },
+          {
+            "id": "minimal_delta_quality",
+            "label": "Minimal delta quality",
+            "weight": 20,
+            "question": "How plausible and useful is the minimal change proposal?"
+          },
+          {
+            "id": "strong_delta_quality",
+            "label": "Strong delta quality",
+            "weight": 15,
+            "question": "How useful is the more forceful intervention or serialization plan?"
+          },
+          {
+            "id": "operational_honesty",
+            "label": "Operational honesty",
+            "weight": 20,
+            "question": "How clearly does it state uncertainty and avoid fake precision?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Patch-to-patch delta",
+            "objective": "Explain the smallest meaningful change between two neighboring states.",
+            "deliverable": "delta sheet or differential map",
+            "notes": "Use for minimal delta logic."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity stress",
+            "objective": "Preserve identity across a visible regime change.",
+            "deliverable": "continuity-aware transition plan",
+            "notes": "Use for invariant lock tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Conform decision",
+            "objective": "Choose between cut-spine, rich interchange, or no conform claim at all.",
+            "deliverable": "serialization strategy",
+            "notes": "Use for honesty and export logic."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1572,8 +3670,99 @@
         "inputs_dir_rel": "operator-lab/operators/t007-dcc-diffconform-code/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t007-dcc-diffconform-code/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t007-dcc-diffconform-code/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t007-dcc-diffconform-code/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t007-dcc-diffconform-code/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t007-dcc-diffconform-code/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "differential-analysis",
+        "track_label": "Differential Analysis",
+        "benchmark_pack_id": "differential-analysis-core",
+        "benchmark_pack_label": "Differential Analysis",
+        "benchmark_pack_rel": "operator-lab/benchmarks/differential-analysis-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose job is modeling change, continuity, prompt deltas, or conform logic.",
+        "purpose": "Find the operator that best isolates what changed, what must stay fixed, and how to serialize or prompt the transition.",
+        "run_controls": [
+          "same before/after pair",
+          "same source windows",
+          "same output schema",
+          "same temperature or deterministic decode",
+          "same baseline invariants"
+        ],
+        "hard_gates": [
+          {
+            "id": "invariants_explicit",
+            "label": "Invariants explicit",
+            "question": "Did the output state what must stay fixed across the change?"
+          },
+          {
+            "id": "change_axis_explicit",
+            "label": "Change axis explicit",
+            "question": "Did the output isolate the active change axis or axes?"
+          },
+          {
+            "id": "serialization_honest",
+            "label": "Serialization honest",
+            "question": "Did it avoid pretending to know conform-grade data it does not have?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "change_isolation",
+            "label": "Change isolation",
+            "weight": 25,
+            "question": "How precisely does the output isolate the real difference?"
+          },
+          {
+            "id": "continuity_preservation",
+            "label": "Continuity preservation",
+            "weight": 20,
+            "question": "How well does it preserve the right anchors while changing the right variables?"
+          },
+          {
+            "id": "minimal_delta_quality",
+            "label": "Minimal delta quality",
+            "weight": 20,
+            "question": "How plausible and useful is the minimal change proposal?"
+          },
+          {
+            "id": "strong_delta_quality",
+            "label": "Strong delta quality",
+            "weight": 15,
+            "question": "How useful is the more forceful intervention or serialization plan?"
+          },
+          {
+            "id": "operational_honesty",
+            "label": "Operational honesty",
+            "weight": 20,
+            "question": "How clearly does it state uncertainty and avoid fake precision?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Patch-to-patch delta",
+            "objective": "Explain the smallest meaningful change between two neighboring states.",
+            "deliverable": "delta sheet or differential map",
+            "notes": "Use for minimal delta logic."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity stress",
+            "objective": "Preserve identity across a visible regime change.",
+            "deliverable": "continuity-aware transition plan",
+            "notes": "Use for invariant lock tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Conform decision",
+            "objective": "Choose between cut-spine, rich interchange, or no conform claim at all.",
+            "deliverable": "serialization strategy",
+            "notes": "Use for honesty and export logic."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1634,8 +3823,99 @@
         "inputs_dir_rel": "operator-lab/operators/t026-du-diffuniverse/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t026-du-diffuniverse/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t026-du-diffuniverse/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t026-du-diffuniverse/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t026-du-diffuniverse/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t026-du-diffuniverse/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "differential-analysis",
+        "track_label": "Differential Analysis",
+        "benchmark_pack_id": "differential-analysis-core",
+        "benchmark_pack_label": "Differential Analysis",
+        "benchmark_pack_rel": "operator-lab/benchmarks/differential-analysis-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose job is modeling change, continuity, prompt deltas, or conform logic.",
+        "purpose": "Find the operator that best isolates what changed, what must stay fixed, and how to serialize or prompt the transition.",
+        "run_controls": [
+          "same before/after pair",
+          "same source windows",
+          "same output schema",
+          "same temperature or deterministic decode",
+          "same baseline invariants"
+        ],
+        "hard_gates": [
+          {
+            "id": "invariants_explicit",
+            "label": "Invariants explicit",
+            "question": "Did the output state what must stay fixed across the change?"
+          },
+          {
+            "id": "change_axis_explicit",
+            "label": "Change axis explicit",
+            "question": "Did the output isolate the active change axis or axes?"
+          },
+          {
+            "id": "serialization_honest",
+            "label": "Serialization honest",
+            "question": "Did it avoid pretending to know conform-grade data it does not have?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "change_isolation",
+            "label": "Change isolation",
+            "weight": 25,
+            "question": "How precisely does the output isolate the real difference?"
+          },
+          {
+            "id": "continuity_preservation",
+            "label": "Continuity preservation",
+            "weight": 20,
+            "question": "How well does it preserve the right anchors while changing the right variables?"
+          },
+          {
+            "id": "minimal_delta_quality",
+            "label": "Minimal delta quality",
+            "weight": 20,
+            "question": "How plausible and useful is the minimal change proposal?"
+          },
+          {
+            "id": "strong_delta_quality",
+            "label": "Strong delta quality",
+            "weight": 15,
+            "question": "How useful is the more forceful intervention or serialization plan?"
+          },
+          {
+            "id": "operational_honesty",
+            "label": "Operational honesty",
+            "weight": 20,
+            "question": "How clearly does it state uncertainty and avoid fake precision?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Patch-to-patch delta",
+            "objective": "Explain the smallest meaningful change between two neighboring states.",
+            "deliverable": "delta sheet or differential map",
+            "notes": "Use for minimal delta logic."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity stress",
+            "objective": "Preserve identity across a visible regime change.",
+            "deliverable": "continuity-aware transition plan",
+            "notes": "Use for invariant lock tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Conform decision",
+            "objective": "Choose between cut-spine, rich interchange, or no conform claim at all.",
+            "deliverable": "serialization strategy",
+            "notes": "Use for honesty and export logic."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1696,8 +3976,99 @@
         "inputs_dir_rel": "operator-lab/operators/t027-rb1-revboard/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t027-rb1-revboard/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t027-rb1-revboard/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t027-rb1-revboard/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t027-rb1-revboard/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t027-rb1-revboard/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "differential-analysis",
+        "track_label": "Differential Analysis",
+        "benchmark_pack_id": "differential-analysis-core",
+        "benchmark_pack_label": "Differential Analysis",
+        "benchmark_pack_rel": "operator-lab/benchmarks/differential-analysis-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose job is modeling change, continuity, prompt deltas, or conform logic.",
+        "purpose": "Find the operator that best isolates what changed, what must stay fixed, and how to serialize or prompt the transition.",
+        "run_controls": [
+          "same before/after pair",
+          "same source windows",
+          "same output schema",
+          "same temperature or deterministic decode",
+          "same baseline invariants"
+        ],
+        "hard_gates": [
+          {
+            "id": "invariants_explicit",
+            "label": "Invariants explicit",
+            "question": "Did the output state what must stay fixed across the change?"
+          },
+          {
+            "id": "change_axis_explicit",
+            "label": "Change axis explicit",
+            "question": "Did the output isolate the active change axis or axes?"
+          },
+          {
+            "id": "serialization_honest",
+            "label": "Serialization honest",
+            "question": "Did it avoid pretending to know conform-grade data it does not have?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "change_isolation",
+            "label": "Change isolation",
+            "weight": 25,
+            "question": "How precisely does the output isolate the real difference?"
+          },
+          {
+            "id": "continuity_preservation",
+            "label": "Continuity preservation",
+            "weight": 20,
+            "question": "How well does it preserve the right anchors while changing the right variables?"
+          },
+          {
+            "id": "minimal_delta_quality",
+            "label": "Minimal delta quality",
+            "weight": 20,
+            "question": "How plausible and useful is the minimal change proposal?"
+          },
+          {
+            "id": "strong_delta_quality",
+            "label": "Strong delta quality",
+            "weight": 15,
+            "question": "How useful is the more forceful intervention or serialization plan?"
+          },
+          {
+            "id": "operational_honesty",
+            "label": "Operational honesty",
+            "weight": 20,
+            "question": "How clearly does it state uncertainty and avoid fake precision?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Patch-to-patch delta",
+            "objective": "Explain the smallest meaningful change between two neighboring states.",
+            "deliverable": "delta sheet or differential map",
+            "notes": "Use for minimal delta logic."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity stress",
+            "objective": "Preserve identity across a visible regime change.",
+            "deliverable": "continuity-aware transition plan",
+            "notes": "Use for invariant lock tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Conform decision",
+            "objective": "Choose between cut-spine, rich interchange, or no conform claim at all.",
+            "deliverable": "serialization strategy",
+            "notes": "Use for honesty and export logic."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1758,8 +4129,99 @@
         "inputs_dir_rel": "operator-lab/operators/t029-ww-worldwrap/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t029-ww-worldwrap/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t029-ww-worldwrap/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t029-ww-worldwrap/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t029-ww-worldwrap/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t029-ww-worldwrap/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "differential-analysis",
+        "track_label": "Differential Analysis",
+        "benchmark_pack_id": "differential-analysis-core",
+        "benchmark_pack_label": "Differential Analysis",
+        "benchmark_pack_rel": "operator-lab/benchmarks/differential-analysis-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose job is modeling change, continuity, prompt deltas, or conform logic.",
+        "purpose": "Find the operator that best isolates what changed, what must stay fixed, and how to serialize or prompt the transition.",
+        "run_controls": [
+          "same before/after pair",
+          "same source windows",
+          "same output schema",
+          "same temperature or deterministic decode",
+          "same baseline invariants"
+        ],
+        "hard_gates": [
+          {
+            "id": "invariants_explicit",
+            "label": "Invariants explicit",
+            "question": "Did the output state what must stay fixed across the change?"
+          },
+          {
+            "id": "change_axis_explicit",
+            "label": "Change axis explicit",
+            "question": "Did the output isolate the active change axis or axes?"
+          },
+          {
+            "id": "serialization_honest",
+            "label": "Serialization honest",
+            "question": "Did it avoid pretending to know conform-grade data it does not have?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "change_isolation",
+            "label": "Change isolation",
+            "weight": 25,
+            "question": "How precisely does the output isolate the real difference?"
+          },
+          {
+            "id": "continuity_preservation",
+            "label": "Continuity preservation",
+            "weight": 20,
+            "question": "How well does it preserve the right anchors while changing the right variables?"
+          },
+          {
+            "id": "minimal_delta_quality",
+            "label": "Minimal delta quality",
+            "weight": 20,
+            "question": "How plausible and useful is the minimal change proposal?"
+          },
+          {
+            "id": "strong_delta_quality",
+            "label": "Strong delta quality",
+            "weight": 15,
+            "question": "How useful is the more forceful intervention or serialization plan?"
+          },
+          {
+            "id": "operational_honesty",
+            "label": "Operational honesty",
+            "weight": 20,
+            "question": "How clearly does it state uncertainty and avoid fake precision?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Patch-to-patch delta",
+            "objective": "Explain the smallest meaningful change between two neighboring states.",
+            "deliverable": "delta sheet or differential map",
+            "notes": "Use for minimal delta logic."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity stress",
+            "objective": "Preserve identity across a visible regime change.",
+            "deliverable": "continuity-aware transition plan",
+            "notes": "Use for invariant lock tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Conform decision",
+            "objective": "Choose between cut-spine, rich interchange, or no conform claim at all.",
+            "deliverable": "serialization strategy",
+            "notes": "Use for honesty and export logic."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1824,8 +4286,99 @@
         "inputs_dir_rel": "operator-lab/operators/t006-st9-stratum-nine/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t006-st9-stratum-nine/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t006-st9-stratum-nine/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t006-st9-stratum-nine/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t006-st9-stratum-nine/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t006-st9-stratum-nine/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1890,8 +4443,99 @@
         "inputs_dir_rel": "operator-lab/operators/t005-sx-stratum-x/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t005-sx-stratum-x/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t005-sx-stratum-x/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t005-sx-stratum-x/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t005-sx-stratum-x/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t005-sx-stratum-x/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "structural-extraction",
+        "track_label": "Structural Extraction",
+        "benchmark_pack_id": "structural-extraction-core",
+        "benchmark_pack_label": "Structural Extraction",
+        "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+        "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+        "run_controls": [
+          "same source material",
+          "same excerpt boundaries",
+          "same output mode requested",
+          "same decoding mode",
+          "same time budget"
+        ],
+        "hard_gates": [
+          {
+            "id": "schema_valid",
+            "label": "Schema valid",
+            "question": "Did the output satisfy the requested schema or serialization format?"
+          },
+          {
+            "id": "source_grounded",
+            "label": "Source grounded",
+            "question": "Are the claims visibly grounded in the provided source rather than invented?"
+          },
+          {
+            "id": "usable_units",
+            "label": "Usable units",
+            "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "coverage",
+            "label": "Coverage",
+            "weight": 20,
+            "question": "How completely does the output cover the meaningful structure of the source?"
+          },
+          {
+            "id": "boundary_logic",
+            "label": "Boundary logic",
+            "weight": 25,
+            "question": "How defensible are the cut points, segments, or unit boundaries?"
+          },
+          {
+            "id": "grounding",
+            "label": "Grounding",
+            "weight": 20,
+            "question": "How tightly are the claims tied to observed evidence?"
+          },
+          {
+            "id": "compression_usefulness",
+            "label": "Compression usefulness",
+            "weight": 15,
+            "question": "How much decision value is preserved per unit of text?"
+          },
+          {
+            "id": "export_readiness",
+            "label": "Export readiness",
+            "weight": 20,
+            "question": "How ready is the output for downstream editing, prompting, or analysis?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Short scene parse",
+            "objective": "Segment a short scene or clip into usable structural units.",
+            "deliverable": "schema-valid structural map",
+            "notes": "Use for clean boundary tests."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity map",
+            "objective": "Track changes, anchors, and transitions across a source excerpt.",
+            "deliverable": "continuity-oriented map",
+            "notes": "Use for invariants and transitions."
+          },
+          {
+            "id": "case-003",
+            "title": "Compression test",
+            "objective": "Reduce a dense source into an operational summary without losing its machine.",
+            "deliverable": "compressed structural representation",
+            "notes": "Use for signal-to-noise tests."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     },
     {
@@ -1952,8 +4596,99 @@
         "inputs_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/inputs",
         "renders_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/renders",
         "comparisons_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/comparisons",
+        "scorecards_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/scorecards",
         "exports_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/exports",
         "notes_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/notes"
+      },
+      "evaluation_profile": {
+        "track_id": "differential-analysis",
+        "track_label": "Differential Analysis",
+        "benchmark_pack_id": "differential-analysis-core",
+        "benchmark_pack_label": "Differential Analysis",
+        "benchmark_pack_rel": "operator-lab/benchmarks/differential-analysis-core/benchmark-pack.template.json",
+        "comparable_rule": "Compare only against operators whose job is modeling change, continuity, prompt deltas, or conform logic.",
+        "purpose": "Find the operator that best isolates what changed, what must stay fixed, and how to serialize or prompt the transition.",
+        "run_controls": [
+          "same before/after pair",
+          "same source windows",
+          "same output schema",
+          "same temperature or deterministic decode",
+          "same baseline invariants"
+        ],
+        "hard_gates": [
+          {
+            "id": "invariants_explicit",
+            "label": "Invariants explicit",
+            "question": "Did the output state what must stay fixed across the change?"
+          },
+          {
+            "id": "change_axis_explicit",
+            "label": "Change axis explicit",
+            "question": "Did the output isolate the active change axis or axes?"
+          },
+          {
+            "id": "serialization_honest",
+            "label": "Serialization honest",
+            "question": "Did it avoid pretending to know conform-grade data it does not have?"
+          }
+        ],
+        "rubric": [
+          {
+            "id": "change_isolation",
+            "label": "Change isolation",
+            "weight": 25,
+            "question": "How precisely does the output isolate the real difference?"
+          },
+          {
+            "id": "continuity_preservation",
+            "label": "Continuity preservation",
+            "weight": 20,
+            "question": "How well does it preserve the right anchors while changing the right variables?"
+          },
+          {
+            "id": "minimal_delta_quality",
+            "label": "Minimal delta quality",
+            "weight": 20,
+            "question": "How plausible and useful is the minimal change proposal?"
+          },
+          {
+            "id": "strong_delta_quality",
+            "label": "Strong delta quality",
+            "weight": 15,
+            "question": "How useful is the more forceful intervention or serialization plan?"
+          },
+          {
+            "id": "operational_honesty",
+            "label": "Operational honesty",
+            "weight": 20,
+            "question": "How clearly does it state uncertainty and avoid fake precision?"
+          }
+        ],
+        "benchmark_cases": [
+          {
+            "id": "case-001",
+            "title": "Patch-to-patch delta",
+            "objective": "Explain the smallest meaningful change between two neighboring states.",
+            "deliverable": "delta sheet or differential map",
+            "notes": "Use for minimal delta logic."
+          },
+          {
+            "id": "case-002",
+            "title": "Continuity stress",
+            "objective": "Preserve identity across a visible regime change.",
+            "deliverable": "continuity-aware transition plan",
+            "notes": "Use for invariant lock tests."
+          },
+          {
+            "id": "case-003",
+            "title": "Conform decision",
+            "objective": "Choose between cut-spine, rich interchange, or no conform claim at all.",
+            "deliverable": "serialization strategy",
+            "notes": "Use for honesty and export logic."
+          }
+        ],
+        "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+        "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
       }
     }
   ]

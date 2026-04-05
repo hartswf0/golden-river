@@ -60,7 +60,98 @@
     "inputs_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/inputs",
     "renders_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/renders",
     "comparisons_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/comparisons",
+    "scorecards_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/scorecards",
     "exports_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/exports",
     "notes_dir_rel": "operator-lab/operators/t028-cx-cineextract/lab/notes"
+  },
+  "evaluation_profile": {
+    "track_id": "structural-extraction",
+    "track_label": "Structural Extraction",
+    "benchmark_pack_id": "structural-extraction-core",
+    "benchmark_pack_label": "Structural Extraction",
+    "benchmark_pack_rel": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+    "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+    "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+    "run_controls": [
+      "same source material",
+      "same excerpt boundaries",
+      "same output mode requested",
+      "same decoding mode",
+      "same time budget"
+    ],
+    "hard_gates": [
+      {
+        "id": "schema_valid",
+        "label": "Schema valid",
+        "question": "Did the output satisfy the requested schema or serialization format?"
+      },
+      {
+        "id": "source_grounded",
+        "label": "Source grounded",
+        "question": "Are the claims visibly grounded in the provided source rather than invented?"
+      },
+      {
+        "id": "usable_units",
+        "label": "Usable units",
+        "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "coverage",
+        "label": "Coverage",
+        "weight": 20,
+        "question": "How completely does the output cover the meaningful structure of the source?"
+      },
+      {
+        "id": "boundary_logic",
+        "label": "Boundary logic",
+        "weight": 25,
+        "question": "How defensible are the cut points, segments, or unit boundaries?"
+      },
+      {
+        "id": "grounding",
+        "label": "Grounding",
+        "weight": 20,
+        "question": "How tightly are the claims tied to observed evidence?"
+      },
+      {
+        "id": "compression_usefulness",
+        "label": "Compression usefulness",
+        "weight": 15,
+        "question": "How much decision value is preserved per unit of text?"
+      },
+      {
+        "id": "export_readiness",
+        "label": "Export readiness",
+        "weight": 20,
+        "question": "How ready is the output for downstream editing, prompting, or analysis?"
+      }
+    ],
+    "benchmark_cases": [
+      {
+        "id": "case-001",
+        "title": "Short scene parse",
+        "objective": "Segment a short scene or clip into usable structural units.",
+        "deliverable": "schema-valid structural map",
+        "notes": "Use for clean boundary tests."
+      },
+      {
+        "id": "case-002",
+        "title": "Continuity map",
+        "objective": "Track changes, anchors, and transitions across a source excerpt.",
+        "deliverable": "continuity-oriented map",
+        "notes": "Use for invariants and transitions."
+      },
+      {
+        "id": "case-003",
+        "title": "Compression test",
+        "objective": "Reduce a dense source into an operational summary without losing its machine.",
+        "deliverable": "compressed structural representation",
+        "notes": "Use for signal-to-noise tests."
+      }
+    ],
+    "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+    "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
   }
 }

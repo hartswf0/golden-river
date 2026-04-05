@@ -1,0 +1,125 @@
+{
+  "run_id": "T010-shot-002",
+  "operator": {
+    "template_id": "T010",
+    "short_tag": "RF",
+    "display_name": "Record Forge v7.0",
+    "family": "Golden Record",
+    "type": "Engine"
+  },
+  "benchmark": {
+    "track_id": "render-generation",
+    "track_label": "Render Generation",
+    "pack_id": "render-generation-core",
+    "pack_path": "operator-lab/benchmarks/render-generation-core/benchmark-pack.template.json",
+    "case_id": "",
+    "shared_input_path": "",
+    "comparable_rule": "Compare only against operators whose main job is generating final cinematic prompts or render-ready scene outputs."
+  },
+  "run_controls": {
+    "model": "",
+    "temperature": "",
+    "seed": "",
+    "sample_count": "",
+    "output_paths": [],
+    "notes": ""
+  },
+  "hard_gates": [
+    {
+      "id": "deliverable_complete",
+      "label": "Deliverable complete",
+      "question": "Did the operator return the requested deliverable in the required format?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "brief_respected",
+      "label": "Brief respected",
+      "question": "Did the output keep the required subject, location, and action anchors?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "major_drift_absent",
+      "label": "No major drift",
+      "question": "Did the output avoid obvious contradictions, hallucinated subjects, or irrelevant scene shifts?",
+      "status": "untested",
+      "evidence": ""
+    }
+  ],
+  "rubric": [
+    {
+      "id": "spec_adherence",
+      "label": "Spec adherence",
+      "weight": 25,
+      "question": "How precisely did the output satisfy the requested deliverable and constraints?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "subject_world_retention",
+      "label": "Subject/world retention",
+      "weight": 20,
+      "question": "How well did it preserve identity, world anchors, and key objects?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "camera_motion_control",
+      "label": "Camera/motion control",
+      "weight": 20,
+      "question": "How usable and controllable are the camera and motion instructions?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "visual_specificity",
+      "label": "Visual specificity",
+      "weight": 20,
+      "question": "How concrete, filmable, and non-generic is the scene language?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "drift_resistance",
+      "label": "Drift resistance",
+      "weight": 15,
+      "question": "How well does it avoid ambiguity, contradiction, or prompt bloat?",
+      "score": null,
+      "evidence": ""
+    }
+  ],
+  "totals": {
+    "gate_passed": null,
+    "weighted_score": null,
+    "rank_on_case": "",
+    "promote_to_finals": null
+  },
+  "prompt_differential": {
+    "rule": "same operator + same benchmark case + same model settings only",
+    "baseline_prompt_path": "",
+    "candidate_prompt_path": "",
+    "delta_p": {
+      "method": "composite",
+      "character_shift": null,
+      "vocabulary_shift": null,
+      "phrasing_shift": null,
+      "keyword_shift": null,
+      "composite": null
+    },
+    "delta_o": {
+      "method": "",
+      "distance": null
+    },
+    "dd": null,
+    "target_alignment": "",
+    "guardrail_verdict": "",
+    "script_output_path": ""
+  },
+  "decision": {
+    "winner_on_case": "",
+    "keep_note": "",
+    "kill_note": "",
+    "notes": ""
+  }
+}

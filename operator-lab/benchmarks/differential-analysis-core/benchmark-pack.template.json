@@ -1,0 +1,134 @@
+{
+  "benchmark_pack_id": "differential-analysis-core",
+  "benchmark_pack_label": "Differential Analysis",
+  "track_id": "differential-analysis",
+  "purpose": "Find the operator that best isolates what changed, what must stay fixed, and how to serialize or prompt the transition.",
+  "comparable_rule": "Compare only against operators whose job is modeling change, continuity, prompt deltas, or conform logic.",
+  "decision_rule": "Run the same benchmark case across eligible operators. Eliminate any run that fails a hard gate. Rank the survivors by weighted score.",
+  "required_run_controls": [
+    "same before/after pair",
+    "same source windows",
+    "same output schema",
+    "same temperature or deterministic decode",
+    "same baseline invariants"
+  ],
+  "hard_gates": [
+    {
+      "id": "invariants_explicit",
+      "label": "Invariants explicit",
+      "question": "Did the output state what must stay fixed across the change?"
+    },
+    {
+      "id": "change_axis_explicit",
+      "label": "Change axis explicit",
+      "question": "Did the output isolate the active change axis or axes?"
+    },
+    {
+      "id": "serialization_honest",
+      "label": "Serialization honest",
+      "question": "Did it avoid pretending to know conform-grade data it does not have?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "change_isolation",
+      "label": "Change isolation",
+      "weight": 25,
+      "question": "How precisely does the output isolate the real difference?"
+    },
+    {
+      "id": "continuity_preservation",
+      "label": "Continuity preservation",
+      "weight": 20,
+      "question": "How well does it preserve the right anchors while changing the right variables?"
+    },
+    {
+      "id": "minimal_delta_quality",
+      "label": "Minimal delta quality",
+      "weight": 20,
+      "question": "How plausible and useful is the minimal change proposal?"
+    },
+    {
+      "id": "strong_delta_quality",
+      "label": "Strong delta quality",
+      "weight": 15,
+      "question": "How useful is the more forceful intervention or serialization plan?"
+    },
+    {
+      "id": "operational_honesty",
+      "label": "Operational honesty",
+      "weight": 20,
+      "question": "How clearly does it state uncertainty and avoid fake precision?"
+    }
+  ],
+  "operators": [
+    {
+      "template_id": "T021",
+      "short_tag": "DC",
+      "display_name": "DiffConform v1.1",
+      "family": "Shrinkwrap Differential",
+      "type": "Compiler"
+    },
+    {
+      "template_id": "T007",
+      "short_tag": "DCC",
+      "display_name": "DiffConform Code v1.2",
+      "family": "Shrinkwrap Differential",
+      "type": "Compiler"
+    },
+    {
+      "template_id": "T026",
+      "short_tag": "DU",
+      "display_name": "DiffUniverse v1.0",
+      "family": "Shrinkwrap Differential",
+      "type": "Compiler"
+    },
+    {
+      "template_id": "T027",
+      "short_tag": "RB1",
+      "display_name": "RevBoard v1.0",
+      "family": "Shrinkwrap Differential",
+      "type": "Encoder"
+    },
+    {
+      "template_id": "T029",
+      "short_tag": "WW",
+      "display_name": "WorldWrap v1.0",
+      "family": "Shrinkwrap Differential",
+      "type": "Encoder"
+    },
+    {
+      "template_id": "T012",
+      "short_tag": "SP",
+      "display_name": "Stratum Prime v7.0",
+      "family": "Stratum",
+      "type": "Conform"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "case-001",
+      "title": "Patch-to-patch delta",
+      "objective": "Explain the smallest meaningful change between two neighboring states.",
+      "deliverable": "delta sheet or differential map",
+      "notes": "Use for minimal delta logic.",
+      "case_template_rel": "operator-lab/benchmarks/differential-analysis-core/cases/case-001.md"
+    },
+    {
+      "case_id": "case-002",
+      "title": "Continuity stress",
+      "objective": "Preserve identity across a visible regime change.",
+      "deliverable": "continuity-aware transition plan",
+      "notes": "Use for invariant lock tests.",
+      "case_template_rel": "operator-lab/benchmarks/differential-analysis-core/cases/case-002.md"
+    },
+    {
+      "case_id": "case-003",
+      "title": "Conform decision",
+      "objective": "Choose between cut-spine, rich interchange, or no conform claim at all.",
+      "deliverable": "serialization strategy",
+      "notes": "Use for honesty and export logic.",
+      "case_template_rel": "operator-lab/benchmarks/differential-analysis-core/cases/case-003.md"
+    }
+  ]
+}

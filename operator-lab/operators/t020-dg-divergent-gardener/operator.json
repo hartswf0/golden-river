@@ -48,7 +48,98 @@
     "inputs_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/inputs",
     "renders_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/renders",
     "comparisons_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/comparisons",
+    "scorecards_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/scorecards",
     "exports_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/exports",
     "notes_dir_rel": "operator-lab/operators/t020-dg-divergent-gardener/lab/notes"
+  },
+  "evaluation_profile": {
+    "track_id": "variation-exploration",
+    "track_label": "Variation Exploration",
+    "benchmark_pack_id": "variation-exploration-core",
+    "benchmark_pack_label": "Variation Exploration",
+    "benchmark_pack_rel": "operator-lab/benchmarks/variation-exploration-core/benchmark-pack.template.json",
+    "comparable_rule": "Compare only against operators that intentionally branch, mutate, or widen the option space.",
+    "purpose": "Find the operator that generates the widest useful option spread while keeping enough anchor continuity to remain usable.",
+    "run_controls": [
+      "same base brief",
+      "same branch count",
+      "same model family",
+      "same seed policy",
+      "same downstream selector"
+    ],
+    "hard_gates": [
+      {
+        "id": "shared_anchor_present",
+        "label": "Shared anchor present",
+        "question": "Do all branches preserve the required shared anchor?"
+      },
+      {
+        "id": "variants_distinct",
+        "label": "Variants distinct",
+        "question": "Are the branches actually meaningfully different?"
+      },
+      {
+        "id": "branch_outputs_usable",
+        "label": "Branch outputs usable",
+        "question": "Can each branch be used without major cleanup?"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "option_spread",
+        "label": "Option spread",
+        "weight": 25,
+        "question": "How much useful diversity exists across the options?"
+      },
+      {
+        "id": "anchor_retention",
+        "label": "Anchor retention",
+        "weight": 20,
+        "question": "How well are shared anchors preserved across variants?"
+      },
+      {
+        "id": "branch_quality",
+        "label": "Branch quality",
+        "weight": 20,
+        "question": "How individually strong are the variants?"
+      },
+      {
+        "id": "selection_readiness",
+        "label": "Selection readiness",
+        "weight": 20,
+        "question": "How easy is it to choose among the variants?"
+      },
+      {
+        "id": "drift_control",
+        "label": "Drift control",
+        "weight": 15,
+        "question": "How well does the operator avoid random nonsense while branching?"
+      }
+    ],
+    "benchmark_cases": [
+      {
+        "id": "case-001",
+        "title": "Three-way branch",
+        "objective": "Generate three clearly different but still on-brief options.",
+        "deliverable": "controlled variant set",
+        "notes": "Use for option spread."
+      },
+      {
+        "id": "case-002",
+        "title": "Warm-start divergence",
+        "objective": "Branch from a baseline without breaking its anchor identity.",
+        "deliverable": "controlled variant set",
+        "notes": "Use for anchor retention."
+      },
+      {
+        "id": "case-003",
+        "title": "Selection pressure",
+        "objective": "Produce options that are distinct enough to rank cleanly.",
+        "deliverable": "controlled variant set plus shortlist",
+        "notes": "Use for selection logic."
+      }
+    ],
+    "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+    "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
   }
 }

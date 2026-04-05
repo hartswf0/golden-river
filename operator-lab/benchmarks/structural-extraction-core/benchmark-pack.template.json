@@ -1,0 +1,211 @@
+{
+  "benchmark_pack_id": "structural-extraction-core",
+  "benchmark_pack_label": "Structural Extraction",
+  "track_id": "structural-extraction",
+  "purpose": "Find the operator that best reads the same source and emits the most grounded, useful structural map.",
+  "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure.",
+  "decision_rule": "Run the same benchmark case across eligible operators. Eliminate any run that fails a hard gate. Rank the survivors by weighted score.",
+  "required_run_controls": [
+    "same source material",
+    "same excerpt boundaries",
+    "same output mode requested",
+    "same decoding mode",
+    "same time budget"
+  ],
+  "hard_gates": [
+    {
+      "id": "schema_valid",
+      "label": "Schema valid",
+      "question": "Did the output satisfy the requested schema or serialization format?"
+    },
+    {
+      "id": "source_grounded",
+      "label": "Source grounded",
+      "question": "Are the claims visibly grounded in the provided source rather than invented?"
+    },
+    {
+      "id": "usable_units",
+      "label": "Usable units",
+      "question": "Did the operator produce actionable segments, patches, cuts, or maps?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "coverage",
+      "label": "Coverage",
+      "weight": 20,
+      "question": "How completely does the output cover the meaningful structure of the source?"
+    },
+    {
+      "id": "boundary_logic",
+      "label": "Boundary logic",
+      "weight": 25,
+      "question": "How defensible are the cut points, segments, or unit boundaries?"
+    },
+    {
+      "id": "grounding",
+      "label": "Grounding",
+      "weight": 20,
+      "question": "How tightly are the claims tied to observed evidence?"
+    },
+    {
+      "id": "compression_usefulness",
+      "label": "Compression usefulness",
+      "weight": 15,
+      "question": "How much decision value is preserved per unit of text?"
+    },
+    {
+      "id": "export_readiness",
+      "label": "Export readiness",
+      "weight": 20,
+      "question": "How ready is the output for downstream editing, prompting, or analysis?"
+    }
+  ],
+  "operators": [
+    {
+      "template_id": "T009",
+      "short_tag": "CD",
+      "display_name": "Cook Ding v4.0",
+      "family": "Carving / Extraction",
+      "type": "Carver"
+    },
+    {
+      "template_id": "T008",
+      "short_tag": "JF",
+      "display_name": "JointFinder v5.0",
+      "family": "Carving / Extraction",
+      "type": "Carver"
+    },
+    {
+      "template_id": "T013",
+      "short_tag": "BLF",
+      "display_name": "Bailiff v7.0",
+      "family": "Carving / Extraction",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T028",
+      "short_tag": "CX",
+      "display_name": "CineExtract v2.0",
+      "family": "Carving / Extraction",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T014",
+      "short_tag": "CB1",
+      "display_name": "CutBastard v1.0",
+      "family": "Carving / Extraction",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T018",
+      "short_tag": "SG",
+      "display_name": "ShotGoblin v6.0",
+      "family": "Carving / Extraction",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T011",
+      "short_tag": "C10",
+      "display_name": "Cineosis v10.0",
+      "family": "Cineosis / Apex",
+      "type": "Encoder"
+    },
+    {
+      "template_id": "T019",
+      "short_tag": "AC",
+      "display_name": "Apex Carto v6.0",
+      "family": "Cineosis / Apex",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T023",
+      "short_tag": "AX7",
+      "display_name": "Apex Cineosis v7.0",
+      "family": "Cineosis / Apex",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T024",
+      "short_tag": "AX6",
+      "display_name": "Apex Cineosis v6.1",
+      "family": "Cineosis / Apex",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T025",
+      "short_tag": "AM",
+      "display_name": "Apex Matrix v5.0",
+      "family": "Cineosis / Apex",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T022",
+      "short_tag": "SB",
+      "display_name": "Scene Blueprint v5.2",
+      "family": "Cineosis / Apex",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T015",
+      "short_tag": "SS",
+      "display_name": "StepStone v8.0",
+      "family": "Cineosis / Apex",
+      "type": "Extractor"
+    },
+    {
+      "template_id": "T030",
+      "short_tag": "CP",
+      "display_name": "CinePatch v1.0",
+      "family": "Patchworld",
+      "type": "Encoder"
+    },
+    {
+      "template_id": "T002",
+      "short_tag": "PW",
+      "display_name": "Patchworld v1.0",
+      "family": "Patchworld",
+      "type": "Encoder"
+    },
+    {
+      "template_id": "T006",
+      "short_tag": "ST9",
+      "display_name": "Stratum Nine v9.0",
+      "family": "Stratum",
+      "type": "Compiler"
+    },
+    {
+      "template_id": "T005",
+      "short_tag": "SX",
+      "display_name": "Stratum X v10.0",
+      "family": "Stratum",
+      "type": "Compiler"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "case-001",
+      "title": "Short scene parse",
+      "objective": "Segment a short scene or clip into usable structural units.",
+      "deliverable": "schema-valid structural map",
+      "notes": "Use for clean boundary tests.",
+      "case_template_rel": "operator-lab/benchmarks/structural-extraction-core/cases/case-001.md"
+    },
+    {
+      "case_id": "case-002",
+      "title": "Continuity map",
+      "objective": "Track changes, anchors, and transitions across a source excerpt.",
+      "deliverable": "continuity-oriented map",
+      "notes": "Use for invariants and transitions.",
+      "case_template_rel": "operator-lab/benchmarks/structural-extraction-core/cases/case-002.md"
+    },
+    {
+      "case_id": "case-003",
+      "title": "Compression test",
+      "objective": "Reduce a dense source into an operational summary without losing its machine.",
+      "deliverable": "compressed structural representation",
+      "notes": "Use for signal-to-noise tests.",
+      "case_template_rel": "operator-lab/benchmarks/structural-extraction-core/cases/case-003.md"
+    }
+  ]
+}

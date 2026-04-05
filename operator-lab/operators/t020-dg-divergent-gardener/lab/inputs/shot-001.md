@@ -7,11 +7,21 @@ Source Label: PRIME — DIVERGENT GARDENER & TIMELINE MUTATOR
 Family: Divergent
 Primary Type: Mutator
 
+## Benchmark Link
+- Track: Variation Exploration
+- Benchmark pack: operator-lab/benchmarks/variation-exploration-core/benchmark-pack.template.json
+- Benchmark case id:
+- Shared case input path:
+
 ## Source Brief
 
 ## Shot Goal
 
+## Required Deliverable
+
 ## Constraints
+
+## Failure Conditions
 
 ## References
 

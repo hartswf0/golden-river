@@ -1,0 +1,125 @@
+{
+  "run_id": "T021-shot-002",
+  "operator": {
+    "template_id": "T021",
+    "short_tag": "DC",
+    "display_name": "DiffConform v1.1",
+    "family": "Shrinkwrap Differential",
+    "type": "Compiler"
+  },
+  "benchmark": {
+    "track_id": "differential-analysis",
+    "track_label": "Differential Analysis",
+    "pack_id": "differential-analysis-core",
+    "pack_path": "operator-lab/benchmarks/differential-analysis-core/benchmark-pack.template.json",
+    "case_id": "",
+    "shared_input_path": "",
+    "comparable_rule": "Compare only against operators whose job is modeling change, continuity, prompt deltas, or conform logic."
+  },
+  "run_controls": {
+    "model": "",
+    "temperature": "",
+    "seed": "",
+    "sample_count": "",
+    "output_paths": [],
+    "notes": ""
+  },
+  "hard_gates": [
+    {
+      "id": "invariants_explicit",
+      "label": "Invariants explicit",
+      "question": "Did the output state what must stay fixed across the change?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "change_axis_explicit",
+      "label": "Change axis explicit",
+      "question": "Did the output isolate the active change axis or axes?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "serialization_honest",
+      "label": "Serialization honest",
+      "question": "Did it avoid pretending to know conform-grade data it does not have?",
+      "status": "untested",
+      "evidence": ""
+    }
+  ],
+  "rubric": [
+    {
+      "id": "change_isolation",
+      "label": "Change isolation",
+      "weight": 25,
+      "question": "How precisely does the output isolate the real difference?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "continuity_preservation",
+      "label": "Continuity preservation",
+      "weight": 20,
+      "question": "How well does it preserve the right anchors while changing the right variables?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "minimal_delta_quality",
+      "label": "Minimal delta quality",
+      "weight": 20,
+      "question": "How plausible and useful is the minimal change proposal?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "strong_delta_quality",
+      "label": "Strong delta quality",
+      "weight": 15,
+      "question": "How useful is the more forceful intervention or serialization plan?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "operational_honesty",
+      "label": "Operational honesty",
+      "weight": 20,
+      "question": "How clearly does it state uncertainty and avoid fake precision?",
+      "score": null,
+      "evidence": ""
+    }
+  ],
+  "totals": {
+    "gate_passed": null,
+    "weighted_score": null,
+    "rank_on_case": "",
+    "promote_to_finals": null
+  },
+  "prompt_differential": {
+    "rule": "same operator + same benchmark case + same model settings only",
+    "baseline_prompt_path": "",
+    "candidate_prompt_path": "",
+    "delta_p": {
+      "method": "composite",
+      "character_shift": null,
+      "vocabulary_shift": null,
+      "phrasing_shift": null,
+      "keyword_shift": null,
+      "composite": null
+    },
+    "delta_o": {
+      "method": "",
+      "distance": null
+    },
+    "dd": null,
+    "target_alignment": "",
+    "guardrail_verdict": "",
+    "script_output_path": ""
+  },
+  "decision": {
+    "winner_on_case": "",
+    "keep_note": "",
+    "kill_note": "",
+    "notes": ""
+  }
+}

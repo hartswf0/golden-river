@@ -1,0 +1,99 @@
+{
+  "benchmark_pack_id": "variation-exploration-core",
+  "benchmark_pack_label": "Variation Exploration",
+  "track_id": "variation-exploration",
+  "purpose": "Find the operator that generates the widest useful option spread while keeping enough anchor continuity to remain usable.",
+  "comparable_rule": "Compare only against operators that intentionally branch, mutate, or widen the option space.",
+  "decision_rule": "Run the same benchmark case across eligible operators. Eliminate any run that fails a hard gate. Rank the survivors by weighted score.",
+  "required_run_controls": [
+    "same base brief",
+    "same branch count",
+    "same model family",
+    "same seed policy",
+    "same downstream selector"
+  ],
+  "hard_gates": [
+    {
+      "id": "shared_anchor_present",
+      "label": "Shared anchor present",
+      "question": "Do all branches preserve the required shared anchor?"
+    },
+    {
+      "id": "variants_distinct",
+      "label": "Variants distinct",
+      "question": "Are the branches actually meaningfully different?"
+    },
+    {
+      "id": "branch_outputs_usable",
+      "label": "Branch outputs usable",
+      "question": "Can each branch be used without major cleanup?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "option_spread",
+      "label": "Option spread",
+      "weight": 25,
+      "question": "How much useful diversity exists across the options?"
+    },
+    {
+      "id": "anchor_retention",
+      "label": "Anchor retention",
+      "weight": 20,
+      "question": "How well are shared anchors preserved across variants?"
+    },
+    {
+      "id": "branch_quality",
+      "label": "Branch quality",
+      "weight": 20,
+      "question": "How individually strong are the variants?"
+    },
+    {
+      "id": "selection_readiness",
+      "label": "Selection readiness",
+      "weight": 20,
+      "question": "How easy is it to choose among the variants?"
+    },
+    {
+      "id": "drift_control",
+      "label": "Drift control",
+      "weight": 15,
+      "question": "How well does the operator avoid random nonsense while branching?"
+    }
+  ],
+  "operators": [
+    {
+      "template_id": "T020",
+      "short_tag": "DG",
+      "display_name": "Divergent Gardener v6.0",
+      "family": "Divergent",
+      "type": "Mutator"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "case-001",
+      "title": "Three-way branch",
+      "objective": "Generate three clearly different but still on-brief options.",
+      "deliverable": "controlled variant set",
+      "notes": "Use for option spread.",
+      "case_template_rel": "operator-lab/benchmarks/variation-exploration-core/cases/case-001.md"
+    },
+    {
+      "case_id": "case-002",
+      "title": "Warm-start divergence",
+      "objective": "Branch from a baseline without breaking its anchor identity.",
+      "deliverable": "controlled variant set",
+      "notes": "Use for anchor retention.",
+      "case_template_rel": "operator-lab/benchmarks/variation-exploration-core/cases/case-002.md"
+    },
+    {
+      "case_id": "case-003",
+      "title": "Selection pressure",
+      "objective": "Produce options that are distinct enough to rank cleanly.",
+      "deliverable": "controlled variant set plus shortlist",
+      "notes": "Use for selection logic.",
+      "case_template_rel": "operator-lab/benchmarks/variation-exploration-core/cases/case-003.md"
+    }
+  ]
+}

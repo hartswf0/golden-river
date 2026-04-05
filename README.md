@@ -1,99 +1,78 @@
-# Cinematic World Remote
+# GOLDEN-RIVER
 
-This repository turns the system-instruction corpus in [Google Keep Document.md](/Users/gaia/GOLDEN-RIVER/Google%20Keep%20Document.md) into a usable operator surface for cinematic worldbuilding, prompt testing, render comparison, and operator selection.
+This repo is a prompt corpus plus an evaluation lab.
 
-The core idea is simple: the Keep document is the source archive, [golden-remote.html](/Users/gaia/GOLDEN-RIVER/golden-remote.html) is the operator console, and `operator-lab/` is the working floor where each operator gets its own test workspace.
+The source archive is [Google Keep Document.md](/Users/gaia/GOLDEN-RIVER/Google%20Keep%20Document.md). The builder normalizes that archive into operator records, embeds them into [golden-remote.html](/Users/gaia/GOLDEN-RIVER/golden-remote.html), and generates a per-operator workspace under [operator-lab](/Users/gaia/GOLDEN-RIVER/operator-lab/README.md).
 
-## What It Is
+## What Matters
 
-This is a cinematic world remote.
+The old weak point was comparison. We had folders for prompts and renders, but no hard rule for deciding what was actually better.
 
-It does four jobs:
+The repo now works on four layers:
 
-1. Parse the mixed prompt corpus in the Keep document, including escaped POML and markdown-style blocks.
-2. Normalize each operator into a structured record with family, type, version, brand name, short tag, and call sign.
-3. Embed the operator payload directly into the browser UI so the remote works as a self-contained local artifact.
-4. Generate a per-operator lab folder for testing multiple shots, storing renders, and comparing outputs.
+1. Source corpus: raw system instructions in [Google Keep Document.md](/Users/gaia/GOLDEN-RIVER/Google%20Keep%20Document.md).
+2. Operator registry: normalized metadata in [operators.index.json](/Users/gaia/GOLDEN-RIVER/operator-lab/operators.index.json).
+3. Operator workspaces: per-operator prompts, runs, renders, notes, and scorecards in [operator-lab](/Users/gaia/GOLDEN-RIVER/operator-lab/README.md).
+4. Benchmark packs: shared exams and rubrics in [operator-lab/benchmarks](/Users/gaia/GOLDEN-RIVER/operator-lab/benchmarks/README.md).
 
-## Main Files
+## Comparison Rules
 
-- [Google Keep Document.md](/Users/gaia/GOLDEN-RIVER/Google%20Keep%20Document.md)
-  The source corpus. This is the raw prompt archive.
+- There is no single best prompt across the whole repo.
+- Only compare operators that do the same job.
+- Use the same benchmark case, model, temperature policy, seed policy, and sample count across contenders.
+- Eliminate any run that fails a hard gate before looking at weighted scores.
+- Use prompt differential only for revisions of the same operator on the same benchmark case.
 
-- [golden-remote.html](/Users/gaia/GOLDEN-RIVER/golden-remote.html)
-  The operator browser. Use this to scan operators by family and type, inspect prompt source, and jump into each operator lab.
+## Benchmark Tracks
 
-- [index.html](/Users/gaia/GOLDEN-RIVER/index.html)
-  The landing page for the whole system. Open this first if you want the project framed as a cinematic world remote instead of a raw tool dump.
+- `render-generation`: final cinematic prompt and render-ready output operators
+- `structural-extraction`: scene parsing, segmentation, mapping, blueprint, and extraction operators
+- `differential-analysis`: continuity, delta, conform, and change-modeling operators
+- `prompt-transformation`: prompt rewriting and steering operators
+- `variation-exploration`: branching and mutation operators
 
-- [operator-lab/README.md](/Users/gaia/GOLDEN-RIVER/operator-lab/README.md)
-  The lab-level guide.
+Each track has:
 
-- [operator-lab/operators.index.json](/Users/gaia/GOLDEN-RIVER/operator-lab/operators.index.json)
-  The generated structured index for all operators.
+- a shared benchmark pack JSON
+- three starter case templates
+- a weighted rubric
+- hard gates
+- a shared leaderboard CSV template
 
-- [build-golden-remote.js](/Users/gaia/GOLDEN-RIVER/scripts/build-golden-remote.js)
-  The builder that parses the source, refreshes the lab, and rewrites the embedded payload in the remote.
+## Operator Workspace
 
-## Operator Model
+Each operator folder contains:
 
-Each operator is given a lighter naming system on top of the original source title:
-
-- `short_tag`
-  Fast scan code for the UI, for example `RB`, `PW`, `TF`, `SG`.
-
-- `display_name`
-  Readable branded name plus version, for example `Riverbed v8.0`.
-
-- `call_sign`
-  Spoken form for fast review conversations, for example `Riverbed Eight`.
-
-- `source_label`
-  The original long prompt title from the source corpus.
-
-This keeps the original archive intact while reducing cognitive load for DPs, directors, editors, prompt operators, and review sessions.
-
-## Lab Structure
-
-Each operator gets a stable folder under `operator-lab/operators/<operator>/` with:
-
-- `operator.json`
 - `source.prompt.md`
-- `README.md`
+- `operator.json`
 - `lab/inputs/`
 - `lab/renders/`
-- `lab/comparisons/`
+- `lab/comparisons/` for human scorecards
+- `lab/scorecards/` for machine-readable scorecards
 - `lab/exports/`
 - `lab/notes/`
 - `lab/shot-plan.template.json`
 
-The intended use is:
+## Prompt Differential
 
-1. Write one shot brief per file in `lab/inputs/shot-###.md`.
-2. Render the outputs into the matching `lab/renders/shot-###/` folder.
-3. Score the results in `lab/comparisons/shot-###.md`.
-4. Save approved outputs or structured deliverables into `lab/exports/`.
+The repo includes a dedicated protocol at [prompt-differential.protocol.md](/Users/gaia/GOLDEN-RIVER/operator-lab/benchmarks/prompt-differential.protocol.md).
+
+Use it to compare prompt revisions of the same operator. Do not use it to rank unrelated prompts that solve different tasks.
+
+The runnable tool is [prompt-diff.js](/Users/gaia/GOLDEN-RIVER/scripts/prompt-diff.js). It computes:
+
+- normalized Levenshtein character shift
+- word-set Jaccard distance
+- bigram/trigram phrasing shift
+- TF-IDF keyword shift against the current repo prompt corpus
+- a weighted `Delta P` composite
+
+If you also provide completion embeddings, it computes exact cosine `Delta O`. If you only provide completion text, it logs a text proxy and marks it as a proxy.
 
 ## Rebuild
-
-Run:
 
 ```bash
 node /Users/gaia/GOLDEN-RIVER/scripts/build-golden-remote.js
 ```
 
-This will:
-
-- re-parse [Google Keep Document.md](/Users/gaia/GOLDEN-RIVER/Google%20Keep%20Document.md)
-- refresh the embedded payload in [golden-remote.html](/Users/gaia/GOLDEN-RIVER/golden-remote.html)
-- regenerate `operator-lab/operators.index.json`
-- refresh the per-operator lab scaffolds
-
-## Working Principle
-
-This system is not just a prompt list.
-
-It is a remote for selecting cinematic operators, testing them against the same shots, comparing their behavior, and building a reusable operator language for world generation and scene construction.
-
-Open [index.html](/Users/gaia/GOLDEN-RIVER/index.html) to start from the project view.
-# golden-river
+This rebuilds the operator payload, benchmark packs, and per-operator scaffolds.

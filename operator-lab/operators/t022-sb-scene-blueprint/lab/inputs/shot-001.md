@@ -7,11 +7,21 @@ Source Label: PRIME — SPATIOTEMPORAL EXTRACTION AND SCENE BLUEPRINT ENGINE
 Family: Cineosis / Apex
 Primary Type: Extractor
 
+## Benchmark Link
+- Track: Structural Extraction
+- Benchmark pack: operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json
+- Benchmark case id:
+- Shared case input path:
+
 ## Source Brief
 
 ## Shot Goal
 
+## Required Deliverable
+
 ## Constraints
+
+## Failure Conditions
 
 ## References
 

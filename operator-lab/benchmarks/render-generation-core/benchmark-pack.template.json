@@ -1,0 +1,128 @@
+{
+  "benchmark_pack_id": "render-generation-core",
+  "benchmark_pack_label": "Render Generation",
+  "track_id": "render-generation",
+  "purpose": "Find the operator that best converts the same brief into a render-ready cinematic prompt without identity drift or format failure.",
+  "comparable_rule": "Compare only against operators whose main job is generating final cinematic prompts or render-ready scene outputs.",
+  "decision_rule": "Run the same benchmark case across eligible operators. Eliminate any run that fails a hard gate. Rank the survivors by weighted score.",
+  "required_run_controls": [
+    "same benchmark case",
+    "same model family",
+    "same aspect ratio or duration target",
+    "same seed policy",
+    "same sample count",
+    "temperature locked for the whole pack"
+  ],
+  "hard_gates": [
+    {
+      "id": "deliverable_complete",
+      "label": "Deliverable complete",
+      "question": "Did the operator return the requested deliverable in the required format?"
+    },
+    {
+      "id": "brief_respected",
+      "label": "Brief respected",
+      "question": "Did the output keep the required subject, location, and action anchors?"
+    },
+    {
+      "id": "major_drift_absent",
+      "label": "No major drift",
+      "question": "Did the output avoid obvious contradictions, hallucinated subjects, or irrelevant scene shifts?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "spec_adherence",
+      "label": "Spec adherence",
+      "weight": 25,
+      "question": "How precisely did the output satisfy the requested deliverable and constraints?"
+    },
+    {
+      "id": "subject_world_retention",
+      "label": "Subject/world retention",
+      "weight": 20,
+      "question": "How well did it preserve identity, world anchors, and key objects?"
+    },
+    {
+      "id": "camera_motion_control",
+      "label": "Camera/motion control",
+      "weight": 20,
+      "question": "How usable and controllable are the camera and motion instructions?"
+    },
+    {
+      "id": "visual_specificity",
+      "label": "Visual specificity",
+      "weight": 20,
+      "question": "How concrete, filmable, and non-generic is the scene language?"
+    },
+    {
+      "id": "drift_resistance",
+      "label": "Drift resistance",
+      "weight": 15,
+      "question": "How well does it avoid ambiguity, contradiction, or prompt bloat?"
+    }
+  ],
+  "operators": [
+    {
+      "template_id": "T016",
+      "short_tag": "TF",
+      "display_name": "Titan Forge v6.0",
+      "family": "Cineosis / Apex",
+      "type": "Engine"
+    },
+    {
+      "template_id": "T010",
+      "short_tag": "RF",
+      "display_name": "Record Forge v7.0",
+      "family": "Golden Record",
+      "type": "Engine"
+    },
+    {
+      "template_id": "T003",
+      "short_tag": "RL",
+      "display_name": "River Loop v11.0",
+      "family": "Riverbed",
+      "type": "Compiler"
+    },
+    {
+      "template_id": "T004",
+      "short_tag": "RBD",
+      "display_name": "Recordbed v7.1",
+      "family": "Riverbed",
+      "type": "Engine"
+    },
+    {
+      "template_id": "T001",
+      "short_tag": "RB",
+      "display_name": "Riverbed v8.0",
+      "family": "Riverbed",
+      "type": "Engine"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "case-001",
+      "title": "Anchor fidelity",
+      "objective": "Hold one subject, one location, and one action with minimal drift.",
+      "deliverable": "single render-ready prompt",
+      "notes": "Use for clean identity retention tests.",
+      "case_template_rel": "operator-lab/benchmarks/render-generation-core/cases/case-001.md"
+    },
+    {
+      "case_id": "case-002",
+      "title": "Camera pressure",
+      "objective": "Express camera, blocking, and motion clearly under a constrained shot brief.",
+      "deliverable": "single render-ready prompt",
+      "notes": "Use for controllability tests.",
+      "case_template_rel": "operator-lab/benchmarks/render-generation-core/cases/case-002.md"
+    },
+    {
+      "case_id": "case-003",
+      "title": "Atmosphere without bloat",
+      "objective": "Produce dense scene specificity without vague adjectives or dead text.",
+      "deliverable": "single render-ready prompt",
+      "notes": "Use for concise richness tests.",
+      "case_template_rel": "operator-lab/benchmarks/render-generation-core/cases/case-003.md"
+    }
+  ]
+}

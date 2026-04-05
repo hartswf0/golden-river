@@ -56,7 +56,98 @@
     "inputs_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/inputs",
     "renders_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/renders",
     "comparisons_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/comparisons",
+    "scorecards_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/scorecards",
     "exports_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/exports",
     "notes_dir_rel": "operator-lab/operators/t012-sp-stratum-prime/lab/notes"
+  },
+  "evaluation_profile": {
+    "track_id": "differential-analysis",
+    "track_label": "Differential Analysis",
+    "benchmark_pack_id": "differential-analysis-core",
+    "benchmark_pack_label": "Differential Analysis",
+    "benchmark_pack_rel": "operator-lab/benchmarks/differential-analysis-core/benchmark-pack.template.json",
+    "comparable_rule": "Compare only against operators whose job is modeling change, continuity, prompt deltas, or conform logic.",
+    "purpose": "Find the operator that best isolates what changed, what must stay fixed, and how to serialize or prompt the transition.",
+    "run_controls": [
+      "same before/after pair",
+      "same source windows",
+      "same output schema",
+      "same temperature or deterministic decode",
+      "same baseline invariants"
+    ],
+    "hard_gates": [
+      {
+        "id": "invariants_explicit",
+        "label": "Invariants explicit",
+        "question": "Did the output state what must stay fixed across the change?"
+      },
+      {
+        "id": "change_axis_explicit",
+        "label": "Change axis explicit",
+        "question": "Did the output isolate the active change axis or axes?"
+      },
+      {
+        "id": "serialization_honest",
+        "label": "Serialization honest",
+        "question": "Did it avoid pretending to know conform-grade data it does not have?"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "change_isolation",
+        "label": "Change isolation",
+        "weight": 25,
+        "question": "How precisely does the output isolate the real difference?"
+      },
+      {
+        "id": "continuity_preservation",
+        "label": "Continuity preservation",
+        "weight": 20,
+        "question": "How well does it preserve the right anchors while changing the right variables?"
+      },
+      {
+        "id": "minimal_delta_quality",
+        "label": "Minimal delta quality",
+        "weight": 20,
+        "question": "How plausible and useful is the minimal change proposal?"
+      },
+      {
+        "id": "strong_delta_quality",
+        "label": "Strong delta quality",
+        "weight": 15,
+        "question": "How useful is the more forceful intervention or serialization plan?"
+      },
+      {
+        "id": "operational_honesty",
+        "label": "Operational honesty",
+        "weight": 20,
+        "question": "How clearly does it state uncertainty and avoid fake precision?"
+      }
+    ],
+    "benchmark_cases": [
+      {
+        "id": "case-001",
+        "title": "Patch-to-patch delta",
+        "objective": "Explain the smallest meaningful change between two neighboring states.",
+        "deliverable": "delta sheet or differential map",
+        "notes": "Use for minimal delta logic."
+      },
+      {
+        "id": "case-002",
+        "title": "Continuity stress",
+        "objective": "Preserve identity across a visible regime change.",
+        "deliverable": "continuity-aware transition plan",
+        "notes": "Use for invariant lock tests."
+      },
+      {
+        "id": "case-003",
+        "title": "Conform decision",
+        "objective": "Choose between cut-spine, rich interchange, or no conform claim at all.",
+        "deliverable": "serialization strategy",
+        "notes": "Use for honesty and export logic."
+      }
+    ],
+    "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+    "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
   }
 }

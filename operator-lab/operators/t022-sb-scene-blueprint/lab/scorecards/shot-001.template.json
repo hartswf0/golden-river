@@ -1,0 +1,125 @@
+{
+  "run_id": "T022-shot-001",
+  "operator": {
+    "template_id": "T022",
+    "short_tag": "SB",
+    "display_name": "Scene Blueprint v5.2",
+    "family": "Cineosis / Apex",
+    "type": "Extractor"
+  },
+  "benchmark": {
+    "track_id": "structural-extraction",
+    "track_label": "Structural Extraction",
+    "pack_id": "structural-extraction-core",
+    "pack_path": "operator-lab/benchmarks/structural-extraction-core/benchmark-pack.template.json",
+    "case_id": "",
+    "shared_input_path": "",
+    "comparable_rule": "Compare only against operators that extract, segment, map, or blueprint source structure."
+  },
+  "run_controls": {
+    "model": "",
+    "temperature": "",
+    "seed": "",
+    "sample_count": "",
+    "output_paths": [],
+    "notes": ""
+  },
+  "hard_gates": [
+    {
+      "id": "schema_valid",
+      "label": "Schema valid",
+      "question": "Did the output satisfy the requested schema or serialization format?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "source_grounded",
+      "label": "Source grounded",
+      "question": "Are the claims visibly grounded in the provided source rather than invented?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "usable_units",
+      "label": "Usable units",
+      "question": "Did the operator produce actionable segments, patches, cuts, or maps?",
+      "status": "untested",
+      "evidence": ""
+    }
+  ],
+  "rubric": [
+    {
+      "id": "coverage",
+      "label": "Coverage",
+      "weight": 20,
+      "question": "How completely does the output cover the meaningful structure of the source?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "boundary_logic",
+      "label": "Boundary logic",
+      "weight": 25,
+      "question": "How defensible are the cut points, segments, or unit boundaries?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "grounding",
+      "label": "Grounding",
+      "weight": 20,
+      "question": "How tightly are the claims tied to observed evidence?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "compression_usefulness",
+      "label": "Compression usefulness",
+      "weight": 15,
+      "question": "How much decision value is preserved per unit of text?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "export_readiness",
+      "label": "Export readiness",
+      "weight": 20,
+      "question": "How ready is the output for downstream editing, prompting, or analysis?",
+      "score": null,
+      "evidence": ""
+    }
+  ],
+  "totals": {
+    "gate_passed": null,
+    "weighted_score": null,
+    "rank_on_case": "",
+    "promote_to_finals": null
+  },
+  "prompt_differential": {
+    "rule": "same operator + same benchmark case + same model settings only",
+    "baseline_prompt_path": "",
+    "candidate_prompt_path": "",
+    "delta_p": {
+      "method": "composite",
+      "character_shift": null,
+      "vocabulary_shift": null,
+      "phrasing_shift": null,
+      "keyword_shift": null,
+      "composite": null
+    },
+    "delta_o": {
+      "method": "",
+      "distance": null
+    },
+    "dd": null,
+    "target_alignment": "",
+    "guardrail_verdict": "",
+    "script_output_path": ""
+  },
+  "decision": {
+    "winner_on_case": "",
+    "keep_note": "",
+    "kill_note": "",
+    "notes": ""
+  }
+}

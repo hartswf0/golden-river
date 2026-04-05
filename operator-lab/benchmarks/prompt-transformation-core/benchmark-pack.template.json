@@ -1,0 +1,99 @@
+{
+  "benchmark_pack_id": "prompt-transformation-core",
+  "benchmark_pack_label": "Prompt Transformation",
+  "track_id": "prompt-transformation",
+  "purpose": "Find the operator that most improves a prompt while preserving intent and increasing control.",
+  "comparable_rule": "Compare only against operators that rewrite, strengthen, steer, or otherwise transform prompts.",
+  "decision_rule": "Run the same benchmark case across eligible operators. Eliminate any run that fails a hard gate. Rank the survivors by weighted score.",
+  "required_run_controls": [
+    "same source prompt",
+    "same target model",
+    "same downstream task",
+    "same output format",
+    "same evaluation prompt for judging"
+  ],
+  "hard_gates": [
+    {
+      "id": "intent_retained",
+      "label": "Intent retained",
+      "question": "Did the transformed prompt keep the original job instead of changing the task?"
+    },
+    {
+      "id": "output_usable",
+      "label": "Output usable",
+      "question": "Is the transformed prompt immediately runnable?"
+    },
+    {
+      "id": "bloat_control",
+      "label": "Bloat controlled",
+      "question": "Did the operator avoid adding decorative or redundant text?"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "control_gain",
+      "label": "Control gain",
+      "weight": 25,
+      "question": "How much additional control does the new prompt create?"
+    },
+    {
+      "id": "intent_retention",
+      "label": "Intent retention",
+      "weight": 25,
+      "question": "How well is the original task preserved?"
+    },
+    {
+      "id": "brevity_efficiency",
+      "label": "Brevity efficiency",
+      "weight": 15,
+      "question": "How much useless text was removed or avoided?"
+    },
+    {
+      "id": "operational_clarity",
+      "label": "Operational clarity",
+      "weight": 20,
+      "question": "How directly can a user run the resulting prompt?"
+    },
+    {
+      "id": "testability",
+      "label": "Testability",
+      "weight": 15,
+      "question": "How easy is it to benchmark the transformed prompt against a baseline?"
+    }
+  ],
+  "operators": [
+    {
+      "template_id": "T017",
+      "short_tag": "SGR",
+      "display_name": "ShotGremlin v7.0",
+      "family": "Prompt Forge",
+      "type": "Prompt Forge"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "case-001",
+      "title": "Bloated prompt cleanup",
+      "objective": "Reduce fluff and improve control on a weak prompt.",
+      "deliverable": "rewritten runnable prompt",
+      "notes": "Use for compression and cleanup.",
+      "case_template_rel": "operator-lab/benchmarks/prompt-transformation-core/cases/case-001.md"
+    },
+    {
+      "case_id": "case-002",
+      "title": "Constraint injection",
+      "objective": "Add missing constraints without changing the core task.",
+      "deliverable": "rewritten runnable prompt",
+      "notes": "Use for control gain.",
+      "case_template_rel": "operator-lab/benchmarks/prompt-transformation-core/cases/case-002.md"
+    },
+    {
+      "case_id": "case-003",
+      "title": "Variant generation",
+      "objective": "Produce several controlled prompt versions and name the strongest one.",
+      "deliverable": "variant set plus best pick",
+      "notes": "Use for selection logic.",
+      "case_template_rel": "operator-lab/benchmarks/prompt-transformation-core/cases/case-003.md"
+    }
+  ]
+}

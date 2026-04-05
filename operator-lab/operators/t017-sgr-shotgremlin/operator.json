@@ -40,7 +40,98 @@
     "inputs_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/inputs",
     "renders_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/renders",
     "comparisons_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/comparisons",
+    "scorecards_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/scorecards",
     "exports_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/exports",
     "notes_dir_rel": "operator-lab/operators/t017-sgr-shotgremlin/lab/notes"
+  },
+  "evaluation_profile": {
+    "track_id": "prompt-transformation",
+    "track_label": "Prompt Transformation",
+    "benchmark_pack_id": "prompt-transformation-core",
+    "benchmark_pack_label": "Prompt Transformation",
+    "benchmark_pack_rel": "operator-lab/benchmarks/prompt-transformation-core/benchmark-pack.template.json",
+    "comparable_rule": "Compare only against operators that rewrite, strengthen, steer, or otherwise transform prompts.",
+    "purpose": "Find the operator that most improves a prompt while preserving intent and increasing control.",
+    "run_controls": [
+      "same source prompt",
+      "same target model",
+      "same downstream task",
+      "same output format",
+      "same evaluation prompt for judging"
+    ],
+    "hard_gates": [
+      {
+        "id": "intent_retained",
+        "label": "Intent retained",
+        "question": "Did the transformed prompt keep the original job instead of changing the task?"
+      },
+      {
+        "id": "output_usable",
+        "label": "Output usable",
+        "question": "Is the transformed prompt immediately runnable?"
+      },
+      {
+        "id": "bloat_control",
+        "label": "Bloat controlled",
+        "question": "Did the operator avoid adding decorative or redundant text?"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "control_gain",
+        "label": "Control gain",
+        "weight": 25,
+        "question": "How much additional control does the new prompt create?"
+      },
+      {
+        "id": "intent_retention",
+        "label": "Intent retention",
+        "weight": 25,
+        "question": "How well is the original task preserved?"
+      },
+      {
+        "id": "brevity_efficiency",
+        "label": "Brevity efficiency",
+        "weight": 15,
+        "question": "How much useless text was removed or avoided?"
+      },
+      {
+        "id": "operational_clarity",
+        "label": "Operational clarity",
+        "weight": 20,
+        "question": "How directly can a user run the resulting prompt?"
+      },
+      {
+        "id": "testability",
+        "label": "Testability",
+        "weight": 15,
+        "question": "How easy is it to benchmark the transformed prompt against a baseline?"
+      }
+    ],
+    "benchmark_cases": [
+      {
+        "id": "case-001",
+        "title": "Bloated prompt cleanup",
+        "objective": "Reduce fluff and improve control on a weak prompt.",
+        "deliverable": "rewritten runnable prompt",
+        "notes": "Use for compression and cleanup."
+      },
+      {
+        "id": "case-002",
+        "title": "Constraint injection",
+        "objective": "Add missing constraints without changing the core task.",
+        "deliverable": "rewritten runnable prompt",
+        "notes": "Use for control gain."
+      },
+      {
+        "id": "case-003",
+        "title": "Variant generation",
+        "objective": "Produce several controlled prompt versions and name the strongest one.",
+        "deliverable": "variant set plus best pick",
+        "notes": "Use for selection logic."
+      }
+    ],
+    "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+    "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
   }
 }

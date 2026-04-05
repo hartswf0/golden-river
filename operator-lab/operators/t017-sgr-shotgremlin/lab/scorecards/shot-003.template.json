@@ -1,0 +1,125 @@
+{
+  "run_id": "T017-shot-003",
+  "operator": {
+    "template_id": "T017",
+    "short_tag": "SGR",
+    "display_name": "ShotGremlin v7.0",
+    "family": "Prompt Forge",
+    "type": "Prompt Forge"
+  },
+  "benchmark": {
+    "track_id": "prompt-transformation",
+    "track_label": "Prompt Transformation",
+    "pack_id": "prompt-transformation-core",
+    "pack_path": "operator-lab/benchmarks/prompt-transformation-core/benchmark-pack.template.json",
+    "case_id": "",
+    "shared_input_path": "",
+    "comparable_rule": "Compare only against operators that rewrite, strengthen, steer, or otherwise transform prompts."
+  },
+  "run_controls": {
+    "model": "",
+    "temperature": "",
+    "seed": "",
+    "sample_count": "",
+    "output_paths": [],
+    "notes": ""
+  },
+  "hard_gates": [
+    {
+      "id": "intent_retained",
+      "label": "Intent retained",
+      "question": "Did the transformed prompt keep the original job instead of changing the task?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "output_usable",
+      "label": "Output usable",
+      "question": "Is the transformed prompt immediately runnable?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "bloat_control",
+      "label": "Bloat controlled",
+      "question": "Did the operator avoid adding decorative or redundant text?",
+      "status": "untested",
+      "evidence": ""
+    }
+  ],
+  "rubric": [
+    {
+      "id": "control_gain",
+      "label": "Control gain",
+      "weight": 25,
+      "question": "How much additional control does the new prompt create?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "intent_retention",
+      "label": "Intent retention",
+      "weight": 25,
+      "question": "How well is the original task preserved?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "brevity_efficiency",
+      "label": "Brevity efficiency",
+      "weight": 15,
+      "question": "How much useless text was removed or avoided?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "operational_clarity",
+      "label": "Operational clarity",
+      "weight": 20,
+      "question": "How directly can a user run the resulting prompt?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "testability",
+      "label": "Testability",
+      "weight": 15,
+      "question": "How easy is it to benchmark the transformed prompt against a baseline?",
+      "score": null,
+      "evidence": ""
+    }
+  ],
+  "totals": {
+    "gate_passed": null,
+    "weighted_score": null,
+    "rank_on_case": "",
+    "promote_to_finals": null
+  },
+  "prompt_differential": {
+    "rule": "same operator + same benchmark case + same model settings only",
+    "baseline_prompt_path": "",
+    "candidate_prompt_path": "",
+    "delta_p": {
+      "method": "composite",
+      "character_shift": null,
+      "vocabulary_shift": null,
+      "phrasing_shift": null,
+      "keyword_shift": null,
+      "composite": null
+    },
+    "delta_o": {
+      "method": "",
+      "distance": null
+    },
+    "dd": null,
+    "target_alignment": "",
+    "guardrail_verdict": "",
+    "script_output_path": ""
+  },
+  "decision": {
+    "winner_on_case": "",
+    "keep_note": "",
+    "kill_note": "",
+    "notes": ""
+  }
+}

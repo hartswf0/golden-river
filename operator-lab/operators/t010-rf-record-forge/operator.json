@@ -60,7 +60,99 @@
     "inputs_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/inputs",
     "renders_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/renders",
     "comparisons_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/comparisons",
+    "scorecards_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/scorecards",
     "exports_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/exports",
     "notes_dir_rel": "operator-lab/operators/t010-rf-record-forge/lab/notes"
+  },
+  "evaluation_profile": {
+    "track_id": "render-generation",
+    "track_label": "Render Generation",
+    "benchmark_pack_id": "render-generation-core",
+    "benchmark_pack_label": "Render Generation",
+    "benchmark_pack_rel": "operator-lab/benchmarks/render-generation-core/benchmark-pack.template.json",
+    "comparable_rule": "Compare only against operators whose main job is generating final cinematic prompts or render-ready scene outputs.",
+    "purpose": "Find the operator that best converts the same brief into a render-ready cinematic prompt without identity drift or format failure.",
+    "run_controls": [
+      "same benchmark case",
+      "same model family",
+      "same aspect ratio or duration target",
+      "same seed policy",
+      "same sample count",
+      "temperature locked for the whole pack"
+    ],
+    "hard_gates": [
+      {
+        "id": "deliverable_complete",
+        "label": "Deliverable complete",
+        "question": "Did the operator return the requested deliverable in the required format?"
+      },
+      {
+        "id": "brief_respected",
+        "label": "Brief respected",
+        "question": "Did the output keep the required subject, location, and action anchors?"
+      },
+      {
+        "id": "major_drift_absent",
+        "label": "No major drift",
+        "question": "Did the output avoid obvious contradictions, hallucinated subjects, or irrelevant scene shifts?"
+      }
+    ],
+    "rubric": [
+      {
+        "id": "spec_adherence",
+        "label": "Spec adherence",
+        "weight": 25,
+        "question": "How precisely did the output satisfy the requested deliverable and constraints?"
+      },
+      {
+        "id": "subject_world_retention",
+        "label": "Subject/world retention",
+        "weight": 20,
+        "question": "How well did it preserve identity, world anchors, and key objects?"
+      },
+      {
+        "id": "camera_motion_control",
+        "label": "Camera/motion control",
+        "weight": 20,
+        "question": "How usable and controllable are the camera and motion instructions?"
+      },
+      {
+        "id": "visual_specificity",
+        "label": "Visual specificity",
+        "weight": 20,
+        "question": "How concrete, filmable, and non-generic is the scene language?"
+      },
+      {
+        "id": "drift_resistance",
+        "label": "Drift resistance",
+        "weight": 15,
+        "question": "How well does it avoid ambiguity, contradiction, or prompt bloat?"
+      }
+    ],
+    "benchmark_cases": [
+      {
+        "id": "case-001",
+        "title": "Anchor fidelity",
+        "objective": "Hold one subject, one location, and one action with minimal drift.",
+        "deliverable": "single render-ready prompt",
+        "notes": "Use for clean identity retention tests."
+      },
+      {
+        "id": "case-002",
+        "title": "Camera pressure",
+        "objective": "Express camera, blocking, and motion clearly under a constrained shot brief.",
+        "deliverable": "single render-ready prompt",
+        "notes": "Use for controllability tests."
+      },
+      {
+        "id": "case-003",
+        "title": "Atmosphere without bloat",
+        "objective": "Produce dense scene specificity without vague adjectives or dead text.",
+        "deliverable": "single render-ready prompt",
+        "notes": "Use for concise richness tests."
+      }
+    ],
+    "decision_rule": "Winner is the highest weighted score among runs that pass every hard gate on the same benchmark case.",
+    "revision_method": "Use prompt-differential only for revisions of the same operator on the same benchmark case."
   }
 }

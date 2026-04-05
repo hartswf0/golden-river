@@ -1,0 +1,125 @@
+{
+  "run_id": "T020-shot-002",
+  "operator": {
+    "template_id": "T020",
+    "short_tag": "DG",
+    "display_name": "Divergent Gardener v6.0",
+    "family": "Divergent",
+    "type": "Mutator"
+  },
+  "benchmark": {
+    "track_id": "variation-exploration",
+    "track_label": "Variation Exploration",
+    "pack_id": "variation-exploration-core",
+    "pack_path": "operator-lab/benchmarks/variation-exploration-core/benchmark-pack.template.json",
+    "case_id": "",
+    "shared_input_path": "",
+    "comparable_rule": "Compare only against operators that intentionally branch, mutate, or widen the option space."
+  },
+  "run_controls": {
+    "model": "",
+    "temperature": "",
+    "seed": "",
+    "sample_count": "",
+    "output_paths": [],
+    "notes": ""
+  },
+  "hard_gates": [
+    {
+      "id": "shared_anchor_present",
+      "label": "Shared anchor present",
+      "question": "Do all branches preserve the required shared anchor?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "variants_distinct",
+      "label": "Variants distinct",
+      "question": "Are the branches actually meaningfully different?",
+      "status": "untested",
+      "evidence": ""
+    },
+    {
+      "id": "branch_outputs_usable",
+      "label": "Branch outputs usable",
+      "question": "Can each branch be used without major cleanup?",
+      "status": "untested",
+      "evidence": ""
+    }
+  ],
+  "rubric": [
+    {
+      "id": "option_spread",
+      "label": "Option spread",
+      "weight": 25,
+      "question": "How much useful diversity exists across the options?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "anchor_retention",
+      "label": "Anchor retention",
+      "weight": 20,
+      "question": "How well are shared anchors preserved across variants?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "branch_quality",
+      "label": "Branch quality",
+      "weight": 20,
+      "question": "How individually strong are the variants?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "selection_readiness",
+      "label": "Selection readiness",
+      "weight": 20,
+      "question": "How easy is it to choose among the variants?",
+      "score": null,
+      "evidence": ""
+    },
+    {
+      "id": "drift_control",
+      "label": "Drift control",
+      "weight": 15,
+      "question": "How well does the operator avoid random nonsense while branching?",
+      "score": null,
+      "evidence": ""
+    }
+  ],
+  "totals": {
+    "gate_passed": null,
+    "weighted_score": null,
+    "rank_on_case": "",
+    "promote_to_finals": null
+  },
+  "prompt_differential": {
+    "rule": "same operator + same benchmark case + same model settings only",
+    "baseline_prompt_path": "",
+    "candidate_prompt_path": "",
+    "delta_p": {
+      "method": "composite",
+      "character_shift": null,
+      "vocabulary_shift": null,
+      "phrasing_shift": null,
+      "keyword_shift": null,
+      "composite": null
+    },
+    "delta_o": {
+      "method": "",
+      "distance": null
+    },
+    "dd": null,
+    "target_alignment": "",
+    "guardrail_verdict": "",
+    "script_output_path": ""
+  },
+  "decision": {
+    "winner_on_case": "",
+    "keep_note": "",
+    "kill_note": "",
+    "notes": ""
+  }
+}

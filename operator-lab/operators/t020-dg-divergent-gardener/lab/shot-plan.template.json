@@ -6,14 +6,43 @@
   "source_label": "PRIME — DIVERGENT GARDENER & TIMELINE MUTATOR",
   "family": "Divergent",
   "primary_type": "Mutator",
-  "usage": "Use one shot file per source prompt or shot variant. Render into the paired renders directory, then score outputs in the comparison notes.",
-  "comparison_axes": [
-    "identity retention",
-    "camera continuity",
-    "lighting continuity",
-    "motion fidelity",
-    "structure drift",
-    "operator-specific constraints"
+  "evaluation_track": "Variation Exploration",
+  "benchmark_pack_path": "operator-lab/benchmarks/variation-exploration-core/benchmark-pack.template.json",
+  "comparable_rule": "Compare only against operators that intentionally branch, mutate, or widen the option space.",
+  "usage": "Attach each run to a benchmark case. Use the same case, model, and run controls across operators, then score with the weighted rubric and hard gates.",
+  "run_controls": [
+    "same base brief",
+    "same branch count",
+    "same model family",
+    "same seed policy",
+    "same downstream selector"
+  ],
+  "hard_gates": [
+    "Shared anchor present",
+    "Variants distinct",
+    "Branch outputs usable"
+  ],
+  "rubric": [
+    {
+      "metric": "Option spread",
+      "weight": 25
+    },
+    {
+      "metric": "Anchor retention",
+      "weight": 20
+    },
+    {
+      "metric": "Branch quality",
+      "weight": 20
+    },
+    {
+      "metric": "Selection readiness",
+      "weight": 20
+    },
+    {
+      "metric": "Drift control",
+      "weight": 15
+    }
   ],
   "shots": [
     {
@@ -21,6 +50,7 @@
       "input_prompt_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/inputs/shot-001.md",
       "render_output_dir": "operator-lab/operators/t020-dg-divergent-gardener/lab/renders/shot-001",
       "comparison_notes_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/comparisons/shot-001.md",
+      "scorecard_template_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/scorecards/shot-001.template.json",
       "operator_notes_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/notes/shot-001.md",
       "status": "ready"
     },
@@ -29,6 +59,7 @@
       "input_prompt_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/inputs/shot-002.md",
       "render_output_dir": "operator-lab/operators/t020-dg-divergent-gardener/lab/renders/shot-002",
       "comparison_notes_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/comparisons/shot-002.md",
+      "scorecard_template_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/scorecards/shot-002.template.json",
       "operator_notes_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/notes/shot-002.md",
       "status": "ready"
     },
@@ -37,6 +68,7 @@
       "input_prompt_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/inputs/shot-003.md",
       "render_output_dir": "operator-lab/operators/t020-dg-divergent-gardener/lab/renders/shot-003",
       "comparison_notes_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/comparisons/shot-003.md",
+      "scorecard_template_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/scorecards/shot-003.template.json",
       "operator_notes_path": "operator-lab/operators/t020-dg-divergent-gardener/lab/notes/shot-003.md",
       "status": "ready"
     }
